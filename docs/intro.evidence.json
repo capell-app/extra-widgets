@@ -1,0 +1,50 @@
+[
+    {
+        "claim": "Ten page widgets come in one package, so an editor can try them all before choosing which to use.",
+        "evidence": ["capell.json"]
+    },
+    {
+        "claim": "The package has no settings screen of its own.",
+        "evidence": ["capell.json"]
+    },
+    {
+        "claim": "For images there is a before and after slider, numbered points on a single picture and a slideshow of up to twenty slides.",
+        "evidence": [
+            "capell.json",
+            "src/Widgets/Slideshow/Filament/SlideshowWidget.php"
+        ]
+    },
+    {
+        "claim": "A playlist of recordings with transcripts and chapters sits beside a YouTube video that loads only when a visitor presses Play.",
+        "evidence": [
+            "src/Widgets/AudioPlaylist/Filament/AudioPlaylistWidget.php",
+            "resources/modules/youtube/dist/widget.js"
+        ]
+    },
+    {
+        "claim": "Visitors can watch a countdown to an event or read a chart built from figures you type in.",
+        "evidence": [
+            "src/Widgets/Countdown/Filament/CountdownWidget.php",
+            "src/Widgets/DataChart/Filament/DataChartWidget.php"
+        ]
+    },
+    {
+        "claim": "A list of up to twenty places links each one to OpenStreetMap.",
+        "evidence": ["src/Widgets/LocationMap/Filament/LocationMapWidget.php"]
+    },
+    {
+        "claim": "A poll asks one question and takes one vote per browser, and cards can open a pop-up or side panel.",
+        "evidence": [
+            "src/Widgets/LivePoll/Actions/CastPollVoteAction.php",
+            "src/Widgets/ContentReveal/Filament/ContentRevealWidget.php"
+        ]
+    },
+    {
+        "claim": "Every widget has its own fields and limits and needs Layout Builder, where editors add widgets to a page.",
+        "evidence": ["capell.json"]
+    },
+    {
+        "claim": "Install Extra widgets from Capell's package manager and all ten appear under their own names in the widget list.",
+        "evidence": ["capell.json", "tests/Feature/ExtraWidgetsPackageTest.php"]
+    }
+]

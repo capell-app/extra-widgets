@@ -1,0 +1,36 @@
+.capell-data-chart {
+    color: inherit;
+}
+.capell-data-chart__graphic {
+    overflow: auto;
+}
+.capell-data-chart svg {
+    display: block;
+    width: 100%;
+    min-width: 20rem;
+    height: auto;
+    color: var(--theme-primary, #1d4ed8);
+}
+.capell-data-chart__table {
+    overflow: auto;
+}
+.capell-data-chart table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.capell-data-chart th,
+.capell-data-chart td {
+    padding: 0.5rem;
+    border: 1px solid var(--theme-border, #cbd5e1);
+    text-align: left;
+}
+@media (prefers-reduced-motion: reduce) {
+    .capell-data-chart * {
+        animation: none !important;
+    }
+}
+
+/* SVG patterns inherit this colour, including charts opened by content-reveal. */
+.dark .capell-data-chart svg {
+    color: var(--foundation-primary-action, var(--theme-primary, #1d4ed8));
+}

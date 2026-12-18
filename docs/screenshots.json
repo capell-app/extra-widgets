@@ -1,0 +1,31 @@
+{
+    "package": "extra-widgets",
+    "composerName": "capell-app/extra-widgets",
+    "generatedFor": "shared-capell-screenshot-runner",
+    "provenancePolicy": "runner-only-v1",
+    "requiresInstalledPackage": true,
+    "composerRequires": [
+        "capell-app/extra-widgets",
+        "capell-app/layout-builder"
+    ],
+    "outputDirectory": "packages/extra-widgets/docs/screenshots",
+    "auditStatus": "fixture-needed",
+    "auditReason": "Editor and public-output screenshots for the ten widgets need recapturing under this package.",
+    "entries": [
+        {
+            "id": "extra-widgets-extension-card",
+            "colorSchemes": ["light"],
+            "title": "Extra widgets extension card.",
+            "package": "extra-widgets",
+            "surface": "marketplace",
+            "targetType": "artifact",
+            "target": "extension-card",
+            "required": false,
+            "path": "docs/assets/marketplace/extension-card.svg",
+            "fixtureKind": "illustrative-catalogue",
+            "notes": "Committed Marketplace card artwork for Extra widgets.",
+            "useCase": "The Extra widgets extension card."
+        }
+    ],
+    "notes": "No captured screenshots are committed for this package yet."
+}

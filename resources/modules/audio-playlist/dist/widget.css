@@ -1,0 +1,38 @@
+.capell-audio-playlist {
+    color: inherit;
+}
+.capell-audio-playlist > ol {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+.capell-audio-playlist > ol > li {
+    color: var(--theme-foreground, currentColor);
+    display: grid;
+    grid-template-columns: minmax(5rem, 8rem) 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--theme-border, #cbd5e1);
+    border-radius: var(--theme-radius, 0.75rem);
+    background: var(--theme-surface, #fff);
+}
+.capell-audio-playlist img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+.capell-audio-playlist audio {
+    width: 100%;
+}
+.capell-audio-playlist button {
+    min-height: 44px;
+}
+
+/* Brand surfaces stay light; Foundation typography switches at the dark root. */
+.dark .capell-audio-playlist > ol > li {
+    color: var(--foundation-body-fg, var(--theme-foreground, currentColor));
+    background: var(--foundation-card-bg, var(--theme-surface, #fff));
+    border-color: var(--foundation-border, var(--theme-border, #cbd5e1));
+}

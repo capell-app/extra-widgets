@@ -1,0 +1,50 @@
+.capell-before-after {
+    color: inherit;
+}
+.capell-before-after__images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.capell-before-after__images img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.capell-before-after__images > div {
+    position: relative;
+}
+.capell-before-after__images span {
+    position: absolute;
+    inset: 0.75rem auto auto 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--theme-surface, #fff);
+    color: var(--theme-foreground, currentColor);
+}
+.capell-before-after input {
+    width: 100%;
+    min-height: 44px;
+}
+.capell-before-after:not(.is-ready) label {
+    display: none;
+}
+.capell-before-after.is-ready .capell-before-after__images {
+    display: block;
+    position: relative;
+}
+.capell-before-after.is-ready [data-comparison-after] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+}
+.capell-before-after--vertical.is-ready [data-comparison-after] {
+    clip-path: inset(0 0 calc(100% - var(--comparison-position)) 0);
+}
+.capell-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}

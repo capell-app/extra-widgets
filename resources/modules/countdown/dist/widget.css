@@ -1,0 +1,41 @@
+.capell-countdown {
+    padding: 1.5rem;
+    color: var(--theme-foreground, currentColor);
+    background: var(--theme-surface, #fff);
+    border: 1px solid var(--theme-border, #cbd5e1);
+    border-radius: var(--theme-radius, 1rem);
+}
+.capell-countdown__values {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+.capell-countdown__values span {
+    display: grid;
+    text-align: center;
+}
+.capell-countdown__values b {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-variant-numeric: tabular-nums;
+}
+.capell-countdown a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+}
+@media (max-width: 30rem) {
+    .capell-countdown__values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Brand surfaces stay light; Foundation typography switches at the dark root. */
+.dark .capell-countdown {
+    color: var(--foundation-body-fg, var(--theme-foreground, currentColor));
+    background: var(--foundation-card-bg, var(--theme-surface, #fff));
+    border-color: var(--foundation-border, var(--theme-border, #cbd5e1));
+}
+
+.dark .capell-countdown a {
+    color: var(--foundation-primary-action, var(--theme-primary, #1d4ed8));
+}

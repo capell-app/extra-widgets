@@ -1,0 +1,12 @@
+{
+    "whyItMatters": {
+        "developers": {
+            "text": "One package registers all ten widgets, and each widget keeps its own provider, PHP namespace and view namespace.",
+            "evidence": [
+                "capell.json",
+                "composer.json",
+                "tests/Feature/ExtraWidgetsPackageTest.php"
+            ]
+        }
+    }
+}

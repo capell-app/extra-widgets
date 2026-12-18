@@ -1,0 +1,2210 @@
+{
+    "version": 4,
+    "package": "extra-widgets",
+    "scenarios": {
+        "default": {
+            "source": {
+                "ref": "HEAD",
+                "commit": "fa6b2cb681bd998019e855c96708caf34374ecc2",
+                "providers": {
+                    "Providers/AbstractExtraWidgetServiceProvider.php": "f988adaf79f0bac45cf26c413c7456752d44f5317376ad15cd9c67152b967689",
+                    "Providers/ExtraWidgetsServiceProvider.php": "e5d28265d097230fa2a41ea330f17a492c3f46aebfb61fcd7e638cf1f594c3f7",
+                    "Widgets/AudioPlaylist/Providers/WidgetAudioPlaylistServiceProvider.php": "a7a5c31d0eec21a737ece2126cd193498bea64bf032038f6ae017c4a69e594b3",
+                    "Widgets/BeforeAfter/Providers/WidgetBeforeAfterServiceProvider.php": "24971336ee7794d81d03bcefbfca155e5975c0bdb6a8dd2e48d3d8ec6569f637",
+                    "Widgets/ContentReveal/Providers/WidgetContentRevealServiceProvider.php": "5a25f19be1ff80fdbba0cb0966e2a8001467a4376e2f3603a95c7e09d1aa60c2",
+                    "Widgets/Countdown/Providers/WidgetCountdownServiceProvider.php": "852928850529304c7faafe40706a7cd5ae4ae561ffd4588251388fe0c6d3701e",
+                    "Widgets/DataChart/Providers/WidgetDataChartServiceProvider.php": "148687592c4468a9af869279ec7972097ee4caf116bf7731f2b1c2eb04a1a8b7",
+                    "Widgets/Hotspots/Providers/WidgetHotspotsServiceProvider.php": "fe66f295f31c04fc94a480da7664b3a3ed54802120b8dc8cfb47fc51114a1fa0",
+                    "Widgets/LivePoll/Providers/MigrationMetadataServiceProvider.php": "d38667037fbd311e23294175156e730608cd0ce3f9081f54634c8439c17625b6",
+                    "Widgets/LivePoll/Providers/WidgetLivePollServiceProvider.php": "f124c02584fc409b7f69e2bd3ea4c6ad2f5debeca3af9bc72f202e77e2c3d59d",
+                    "Widgets/LocationMap/Providers/WidgetLocationMapServiceProvider.php": "b799edfcbfbbed1884051bc9c003b8ff97ee43d0289a770dceec8306fbf354bb",
+                    "Widgets/Slideshow/Providers/WidgetSlideshowServiceProvider.php": "617b9870108bd951506931e90b7090b3b4354edfdbba93fb900d78f713c3b2a5",
+                    "Widgets/YouTube/Providers/WidgetYouTubeServiceProvider.php": "1b0d4740f0468c5d7162d88202994856864ecf070eeb44cc3f3feeca03903b6b"
+                },
+                "configure": null
+            },
+            "disabledContributions": [],
+            "surfaces": {
+                "blade": {
+                    "capell-app.audio-playlist": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.before-after": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.content-reveal": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.countdown": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.data-chart": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.hotspots": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.live-poll": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.location-map": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.slideshow": "capell-layout-builder::layout-widgets.extension-gated",
+                    "capell-app.youtube": "capell-layout-builder::layout-widgets.extension-gated"
+                },
+                "commands": {
+                    "capell:polls:prune-voters": "Capell\\WidgetLivePoll\\Console\\Commands\\PrunePollVotersCommand"
+                },
+                "config-defaults": {
+                    "capell-widget-live-poll.php": {
+                        "daily_votes_per_address": 25,
+                        "live_origin": null
+                    }
+                },
+                "config-keys": [
+                    "capell-widget-live-poll",
+                    "capell-widget-live-poll.daily_votes_per_address",
+                    "capell-widget-live-poll.live_origin"
+                ],
+                "config-values": {
+                    "app.providers": [
+                        "Capell\\ExtraWidgets\\Providers\\ExtraWidgetsServiceProvider",
+                        "Capell\\WidgetAudioPlaylist\\Providers\\WidgetAudioPlaylistServiceProvider",
+                        "Capell\\WidgetBeforeAfter\\Providers\\WidgetBeforeAfterServiceProvider",
+                        "Capell\\WidgetContentReveal\\Providers\\WidgetContentRevealServiceProvider",
+                        "Capell\\WidgetCountdown\\Providers\\WidgetCountdownServiceProvider",
+                        "Capell\\WidgetDataChart\\Providers\\WidgetDataChartServiceProvider",
+                        "Capell\\WidgetHotspots\\Providers\\WidgetHotspotsServiceProvider",
+                        "Capell\\WidgetLivePoll\\Providers\\WidgetLivePollServiceProvider",
+                        "Capell\\WidgetLocationMap\\Providers\\WidgetLocationMapServiceProvider",
+                        "Capell\\WidgetSlideshow\\Providers\\WidgetSlideshowServiceProvider",
+                        "Capell\\WidgetYouTube\\Providers\\WidgetYouTubeServiceProvider",
+                        "Capell\\WidgetLivePoll\\Providers\\MigrationMetadataServiceProvider"
+                    ]
+                },
+                "listeners": {
+                    "Capell\\Core\\Events\\PageDeleted": [
+                        [
+                            "Capell\\WidgetLivePoll\\Listeners\\SyncPublishedPollsListener",
+                            "handleDeleted"
+                        ]
+                    ],
+                    "Capell\\Core\\Events\\PageSaved": [
+                        [
+                            "Capell\\WidgetLivePoll\\Listeners\\SyncPublishedPollsListener",
+                            "handleSaved"
+                        ]
+                    ]
+                },
+                "listeners-positions": {
+                    "Capell\\Core\\Events\\PageDeleted": [
+                        {
+                            "after": [
+                                "Capell\\LayoutBuilder\\Listeners\\MaintainPublicWidgetSnapshotsListener",
+                                "handleDeleted"
+                            ],
+                            "before": [
+                                "Capell\\Frontend\\Listeners\\PurgeCdnCacheOnPageChangeListener",
+                                "handleDeleted"
+                            ],
+                            "entry": [
+                                "Capell\\WidgetLivePoll\\Listeners\\SyncPublishedPollsListener",
+                                "handleDeleted"
+                            ]
+                        }
+                    ],
+                    "Capell\\Core\\Events\\PageSaved": [
+                        {
+                            "after": [
+                                "Capell\\LayoutBuilder\\Listeners\\MaintainPublicWidgetSnapshotsListener",
+                                "handleSaved"
+                            ],
+                            "before": [
+                                "Capell\\Core\\EventSourcing\\Listeners\\RecordPageRevision",
+                                "handle"
+                            ],
+                            "entry": [
+                                "Capell\\WidgetLivePoll\\Listeners\\SyncPublishedPollsListener",
+                                "handleSaved"
+                            ]
+                        }
+                    ]
+                },
+                "manifest-health": [
+                    [
+                        "widget-audio-playlist.package-health",
+                        "Capell\\WidgetAudioPlaylist\\Health\\WidgetAudioPlaylistHealthCheck"
+                    ],
+                    [
+                        "widget-before-after.package-health",
+                        "Capell\\WidgetBeforeAfter\\Health\\WidgetBeforeAfterHealthCheck"
+                    ],
+                    [
+                        "widget-content-reveal.package-health",
+                        "Capell\\WidgetContentReveal\\Health\\WidgetContentRevealHealthCheck"
+                    ],
+                    [
+                        "widget-countdown.package-health",
+                        "Capell\\WidgetCountdown\\Health\\WidgetCountdownHealthCheck"
+                    ],
+                    [
+                        "widget-data-chart.package-health",
+                        "Capell\\WidgetDataChart\\Health\\WidgetDataChartHealthCheck"
+                    ],
+                    [
+                        "widget-hotspots.package-health",
+                        "Capell\\WidgetHotspots\\Health\\WidgetHotspotsHealthCheck"
+                    ],
+                    [
+                        "widget-live-poll.package-health",
+                        "Capell\\WidgetLivePoll\\Health\\WidgetLivePollHealthCheck"
+                    ],
+                    [
+                        "widget-location-map.package-health",
+                        "Capell\\WidgetLocationMap\\Health\\WidgetLocationMapHealthCheck"
+                    ],
+                    [
+                        "widget-slideshow.package-health",
+                        "Capell\\WidgetSlideshow\\Health\\WidgetSlideshowHealthCheck"
+                    ],
+                    [
+                        "widget-youtube.package-health",
+                        "Capell\\WidgetYouTube\\Health\\WidgetYouTubeHealthCheck"
+                    ]
+                ],
+                "receipt-emissions": [
+                    [
+                        "content-widget",
+                        "capell-app.audio-playlist",
+                        "Capell\\WidgetAudioPlaylist\\Filament\\AudioPlaylistWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-audio-playlist",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.before-after",
+                        "Capell\\WidgetBeforeAfter\\Filament\\BeforeAfterWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-before-after",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.content-reveal",
+                        "Capell\\WidgetContentReveal\\Filament\\ContentRevealWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-content-reveal",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.countdown",
+                        "Capell\\WidgetCountdown\\Filament\\CountdownWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-countdown",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.data-chart",
+                        "Capell\\WidgetDataChart\\Filament\\DataChartWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-data-chart",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.hotspots",
+                        "Capell\\WidgetHotspots\\Filament\\HotspotsWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-hotspots",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.live-poll",
+                        "Capell\\WidgetLivePoll\\Filament\\LivePollWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-live-poll",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.location-map",
+                        "Capell\\WidgetLocationMap\\Filament\\LocationMapWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-location-map",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.slideshow",
+                        "Capell\\WidgetSlideshow\\Filament\\SlideshowWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-slideshow",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "capell-app.youtube",
+                        "Capell\\WidgetYouTube\\Filament\\YouTubeWidget",
+                        "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistrar",
+                        "frontend",
+                        "context"
+                    ],
+                    [
+                        "asset",
+                        "resource-group:capell-app.widget-youtube",
+                        "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                        "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry",
+                        "frontend",
+                        "context"
+                    ]
+                ],
+                "receipts": {
+                    "asset": [
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-audio-playlist",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-before-after",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-content-reveal",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-countdown",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-data-chart",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-hotspots",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-live-poll",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-location-map",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-slideshow",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ],
+                        [
+                            "asset",
+                            "resource-group:capell-app.widget-youtube",
+                            "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData"
+                        ]
+                    ],
+                    "content-widget": [
+                        [
+                            "content-widget",
+                            "capell-app.audio-playlist",
+                            "Capell\\WidgetAudioPlaylist\\Filament\\AudioPlaylistWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.before-after",
+                            "Capell\\WidgetBeforeAfter\\Filament\\BeforeAfterWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.content-reveal",
+                            "Capell\\WidgetContentReveal\\Filament\\ContentRevealWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.countdown",
+                            "Capell\\WidgetCountdown\\Filament\\CountdownWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.data-chart",
+                            "Capell\\WidgetDataChart\\Filament\\DataChartWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.hotspots",
+                            "Capell\\WidgetHotspots\\Filament\\HotspotsWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.live-poll",
+                            "Capell\\WidgetLivePoll\\Filament\\LivePollWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.location-map",
+                            "Capell\\WidgetLocationMap\\Filament\\LocationMapWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.slideshow",
+                            "Capell\\WidgetSlideshow\\Filament\\SlideshowWidget"
+                        ],
+                        [
+                            "content-widget",
+                            "capell-app.youtube",
+                            "Capell\\WidgetYouTube\\Filament\\YouTubeWidget"
+                        ]
+                    ]
+                },
+                "registries": {
+                    "Capell\\Core\\Support\\Migration\\MigrationRootRegistry": {
+                        "roots": {
+                            "capell-app/extra-widgets": [
+                                {
+                                    "root": "<package>/src/Widgets/LivePoll/Providers/../../../../database/migrations",
+                                    "tables": {
+                                        "2026_07_09_000001_create_capell_polls_table": "capell_polls",
+                                        "2026_07_09_000002_create_capell_poll_options_table": "capell_poll_options",
+                                        "2026_07_09_000003_create_capell_poll_votes_table": "capell_poll_votes"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "Capell\\Frontend\\Support\\Assets\\FrontendResourceRegistry": {
+                        "items": {
+                            "capell-app.widget-audio-playlist": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-audio-playlist",
+                                    "label": "capell-widget-audio-playlist",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-audio-playlist:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-audio-playlist/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-audio-playlist:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-audio-playlist/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-before-after": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-before-after",
+                                    "label": "capell-widget-before-after",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-before-after:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-before-after/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-before-after:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-before-after/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-content-reveal": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-content-reveal",
+                                    "label": "capell-widget-content-reveal",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-content-reveal:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-content-reveal/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-content-reveal:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "interaction",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-content-reveal/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-countdown": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-countdown",
+                                    "label": "capell-widget-countdown",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-countdown:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-countdown/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-countdown:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-countdown/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-data-chart": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-data-chart",
+                                    "label": "capell-widget-data-chart",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-data-chart:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-data-chart/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-data-chart:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-data-chart/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-hotspots": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-hotspots",
+                                    "label": "capell-widget-hotspots",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-hotspots:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-hotspots/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-hotspots:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-hotspots/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-live-poll": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-live-poll",
+                                    "label": "capell-widget-live-poll",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-live-poll:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-live-poll/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-live-poll:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-live-poll/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-location-map": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-location-map",
+                                    "label": "capell-widget-location-map",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-location-map:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-location-map/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-location-map:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "interaction",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-location-map/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-slideshow": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-slideshow",
+                                    "label": "Slideshow widget",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-slideshow:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-slideshow/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-slideshow:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-slideshow/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            "capell-app.widget-youtube": [
+                                "Capell\\Frontend\\Data\\Assets\\FrontendResourceGroupData",
+                                {
+                                    "hints": [],
+                                    "key": "capell-app.widget-youtube",
+                                    "label": "YouTube widget",
+                                    "package": "capell-app/extra-widgets",
+                                    "resources": [
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": false,
+                                                "dependsOn": [],
+                                                "executionMode": null,
+                                                "handle": "capell-app/widget-youtube:widget-style",
+                                                "kind": "style",
+                                                "loadingStrategy": "visible",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-youtube/widget.css"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                            {
+                                                "async": false,
+                                                "criticalCssEligible": false,
+                                                "defer": true,
+                                                "dependsOn": [],
+                                                "executionMode": "classic",
+                                                "handle": "capell-app/widget-youtube:widget-script",
+                                                "kind": "classic-script",
+                                                "loadingStrategy": "interaction",
+                                                "package": "capell-app/extra-widgets",
+                                                "placement": "head",
+                                                "source": [
+                                                    "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                                    {
+                                                        "path": "vendor/capell-widget-youtube/widget.js"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ]
+                        },
+                        "resources": {
+                            "capell-app/widget-audio-playlist:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-audio-playlist:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-audio-playlist/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-audio-playlist:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-audio-playlist:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-audio-playlist/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-before-after:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-before-after:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-before-after/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-before-after:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-before-after:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-before-after/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-content-reveal:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-content-reveal:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "interaction",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-content-reveal/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-content-reveal:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-content-reveal:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-content-reveal/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-countdown:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-countdown:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-countdown/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-countdown:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-countdown:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-countdown/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-data-chart:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-data-chart:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-data-chart/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-data-chart:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-data-chart:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-data-chart/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-hotspots:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-hotspots:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-hotspots/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-hotspots:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-hotspots:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-hotspots/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-live-poll:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-live-poll:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-live-poll/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-live-poll:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-live-poll:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-live-poll/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-location-map:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-location-map:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "interaction",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-location-map/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-location-map:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-location-map:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-location-map/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-slideshow:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-slideshow:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-slideshow/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-slideshow:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-slideshow:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-slideshow/widget.css"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-youtube:widget-script": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": true,
+                                    "dependsOn": [],
+                                    "executionMode": "classic",
+                                    "handle": "capell-app/widget-youtube:widget-script",
+                                    "kind": "classic-script",
+                                    "loadingStrategy": "interaction",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-youtube/widget.js"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "capell-app/widget-youtube:widget-style": [
+                                "Capell\\Core\\Data\\Rendering\\Assets\\FrontendResourceData",
+                                {
+                                    "async": false,
+                                    "criticalCssEligible": false,
+                                    "defer": false,
+                                    "dependsOn": [],
+                                    "executionMode": null,
+                                    "handle": "capell-app/widget-youtube:widget-style",
+                                    "kind": "style",
+                                    "loadingStrategy": "visible",
+                                    "package": "capell-app/extra-widgets",
+                                    "placement": "head",
+                                    "source": [
+                                        "Capell\\Frontend\\Data\\Assets\\PublicResourceSourceData",
+                                        {
+                                            "path": "vendor/capell-widget-youtube/widget.css"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "Capell\\LayoutBuilder\\Support\\LayoutWidgets\\LayoutWidgetRegistry": {
+                        "authoritativeDefinitions": {
+                            "frontend-blade:capell-app.audio-playlist": true,
+                            "frontend-blade:capell-app.before-after": true,
+                            "frontend-blade:capell-app.content-reveal": true,
+                            "frontend-blade:capell-app.countdown": true,
+                            "frontend-blade:capell-app.data-chart": true,
+                            "frontend-blade:capell-app.hotspots": true,
+                            "frontend-blade:capell-app.live-poll": true,
+                            "frontend-blade:capell-app.location-map": true,
+                            "frontend-blade:capell-app.slideshow": true,
+                            "frontend-blade:capell-app.youtube": true
+                        },
+                        "definitions": {
+                            "frontend-blade": {
+                                "capell-app.audio-playlist": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.audio-playlist",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-audio-playlist"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.before-after": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.before-after",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-before-after"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.content-reveal": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "interaction",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "interaction"
+                                        },
+                                        "key": "capell-app.content-reveal",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-content-reveal"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.countdown": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.countdown",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-countdown"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.data-chart": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.data-chart",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-data-chart"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.hotspots": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.hotspots",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-hotspots"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.live-poll": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.live-poll",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-live-poll"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.location-map": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "interaction",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "interaction"
+                                        },
+                                        "key": "capell-app.location-map",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-location-map"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.slideshow": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "visible",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "visible"
+                                        },
+                                        "key": "capell-app.slideshow",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-slideshow"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ],
+                                "capell-app.youtube": [
+                                    "Capell\\LayoutBuilder\\Data\\LayoutWidgets\\LayoutWidgetDefinitionData",
+                                    {
+                                        "component": "capell-layout-builder::layout-widgets.extension-gated",
+                                        "defaultInteractionTriggers": [],
+                                        "defaultLoadingStrategy": "interaction",
+                                        "defaultPresentationSettings": {
+                                            "loading_strategy": "interaction"
+                                        },
+                                        "key": "capell-app.youtube",
+                                        "resourceGroupLoadingStrategies": [],
+                                        "resourceGroups": [
+                                            "capell-app.widget-youtube"
+                                        ],
+                                        "target": "frontend-blade"
+                                    }
+                                ]
+                            }
+                        },
+                        "widgets": {
+                            "frontend-blade": {
+                                "capell-app.audio-playlist": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.before-after": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.content-reveal": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.countdown": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.data-chart": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.hotspots": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.live-poll": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.location-map": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.slideshow": "capell-layout-builder::layout-widgets.extension-gated",
+                                "capell-app.youtube": "capell-layout-builder::layout-widgets.extension-gated"
+                            }
+                        }
+                    },
+                    "Capell\\LayoutBuilder\\Support\\WidgetExtensions\\WidgetExtensionRegistry": {
+                        "definitions": {
+                            "capell-app.audio-playlist": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": "Capell\\WidgetAudioPlaylist\\Actions\\ResolveAudioPlaylistPayloadsAction",
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.audio-playlist"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-audio-playlist::widget",
+                                    "filamentWidget": "Capell\\WidgetAudioPlaylist\\Filament\\AudioPlaylistWidget",
+                                    "inputData": "Capell\\WidgetAudioPlaylist\\Data\\AudioPlaylistInputData",
+                                    "key": "capell-app.audio-playlist",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetAudioPlaylist\\Data\\AudioPlaylistRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-audio-playlist"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.before-after": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": null,
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.before-after"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-before-after::widget",
+                                    "filamentWidget": "Capell\\WidgetBeforeAfter\\Filament\\BeforeAfterWidget",
+                                    "inputData": "Capell\\WidgetBeforeAfter\\Data\\BeforeAfterInputData",
+                                    "key": "capell-app.before-after",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetBeforeAfter\\Data\\BeforeAfterRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-before-after"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.content-reveal": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": null,
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [
+                                                "modal",
+                                                "slide_over",
+                                                "inline_reveal",
+                                                "replace_region"
+                                            ],
+                                            "supportedInteractionEvents": [
+                                                "click"
+                                            ],
+                                            "supportedInteractionTargetTypes": [
+                                                "widget"
+                                            ],
+                                            "supportsInteractions": true
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.content-reveal"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "interaction",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-content-reveal::widget",
+                                    "filamentWidget": "Capell\\WidgetContentReveal\\Filament\\ContentRevealWidget",
+                                    "inputData": "Capell\\WidgetContentReveal\\Data\\ContentRevealInputData",
+                                    "key": "capell-app.content-reveal",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetContentReveal\\Data\\ContentRevealRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-content-reveal"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.countdown": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": null,
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.countdown"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-countdown::widget",
+                                    "filamentWidget": "Capell\\WidgetCountdown\\Filament\\CountdownWidget",
+                                    "inputData": "Capell\\WidgetCountdown\\Data\\CountdownInputData",
+                                    "key": "capell-app.countdown",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetCountdown\\Data\\CountdownRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-countdown"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.data-chart": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": null,
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.data-chart"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-data-chart::widget",
+                                    "filamentWidget": "Capell\\WidgetDataChart\\Filament\\DataChartWidget",
+                                    "inputData": "Capell\\WidgetDataChart\\Data\\DataChartInputData",
+                                    "key": "capell-app.data-chart",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetDataChart\\Data\\DataChartRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-data-chart"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.hotspots": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": null,
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [
+                                                "modal",
+                                                "slide_over",
+                                                "inline_reveal",
+                                                "replace_region"
+                                            ],
+                                            "supportedInteractionEvents": [
+                                                "click"
+                                            ],
+                                            "supportedInteractionTargetTypes": [
+                                                "widget"
+                                            ],
+                                            "supportsInteractions": true
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.hotspots"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-hotspots::widget",
+                                    "filamentWidget": "Capell\\WidgetHotspots\\Filament\\HotspotsWidget",
+                                    "inputData": "Capell\\WidgetHotspots\\Data\\HotspotsInputData",
+                                    "key": "capell-app.hotspots",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetHotspots\\Data\\HotspotsRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-hotspots"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.live-poll": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": "Capell\\WidgetLivePoll\\Actions\\ResolveLivePollPayloadsAction",
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.live-poll"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-live-poll::widget",
+                                    "filamentWidget": "Capell\\WidgetLivePoll\\Filament\\LivePollWidget",
+                                    "inputData": "Capell\\WidgetLivePoll\\Data\\LivePollInputData",
+                                    "key": "capell-app.live-poll",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetLivePoll\\Data\\LivePollRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-live-poll"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.location-map": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": null,
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.location-map"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "interaction",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-location-map::widget",
+                                    "filamentWidget": "Capell\\WidgetLocationMap\\Filament\\LocationMapWidget",
+                                    "inputData": "Capell\\WidgetLocationMap\\Data\\LocationMapInputData",
+                                    "key": "capell-app.location-map",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetLocationMap\\Data\\LocationMapRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-location-map"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.slideshow": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": "Capell\\WidgetSlideshow\\Actions\\ResolveSlideshowPayloadsAction",
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.slideshow"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "visible",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-slideshow::widget",
+                                    "filamentWidget": "Capell\\WidgetSlideshow\\Filament\\SlideshowWidget",
+                                    "inputData": "Capell\\WidgetSlideshow\\Data\\SlideshowInputData",
+                                    "key": "capell-app.slideshow",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetSlideshow\\Data\\SlideshowRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-slideshow"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ],
+                            "capell-app.youtube": [
+                                "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionDefinitionData",
+                                {
+                                    "batchPayloadResolver": "Capell\\WidgetYouTube\\Actions\\ResolveYouTubePayloadsAction",
+                                    "capabilities": [
+                                        "Capell\\LayoutBuilder\\Data\\WidgetExtensions\\WidgetExtensionCapabilitiesData",
+                                        {
+                                            "presentationCapabilities": [
+                                                "width",
+                                                "alignment",
+                                                "loading_strategy"
+                                            ],
+                                            "requiresInstanceIdentity": true,
+                                            "supportedInteractionBehaviors": [],
+                                            "supportedInteractionEvents": [],
+                                            "supportedInteractionTargetTypes": [],
+                                            "supportsInteractions": false
+                                        }
+                                    ],
+                                    "components": {
+                                        "blade": "capell::widgets.capell-app.youtube"
+                                    },
+                                    "defaultInteractions": [],
+                                    "defaultPresentationSettings": [],
+                                    "defaultResourceLoadingStrategy": "interaction",
+                                    "dependencyResolver": null,
+                                    "fallbackView": "capell-widget-youtube::widget",
+                                    "filamentWidget": "Capell\\WidgetYouTube\\Filament\\YouTubeWidget",
+                                    "inputData": "Capell\\WidgetYouTube\\Data\\YouTubeInputData",
+                                    "key": "capell-app.youtube",
+                                    "packageName": "capell-app/extra-widgets",
+                                    "renderData": "Capell\\WidgetYouTube\\Data\\YouTubeRenderData",
+                                    "resourceGroupLoadingStrategies": [],
+                                    "resourceGroups": [
+                                        "capell-app.widget-youtube"
+                                    ],
+                                    "stateUpcaster": null,
+                                    "stateVersion": 1
+                                }
+                            ]
+                        }
+                    }
+                },
+                "routes": [
+                    [
+                        "capell.widget-live-poll.bootstrap",
+                        "_capell/widget-polls/{reference}/bootstrap",
+                        ["GET", "HEAD"],
+                        ["web", "throttle:capell-live-poll-bootstrap"],
+                        "Capell\\WidgetLivePoll\\Http\\Controllers\\PollBootstrapController",
+                        {
+                            "as": "capell.widget-live-poll.bootstrap",
+                            "domain": null,
+                            "prefix": "_capell/widget-polls/{reference}",
+                            "where": []
+                        }
+                    ],
+                    [
+                        "capell.widget-live-poll.vote",
+                        "_capell/widget-polls/{reference}/vote",
+                        ["POST"],
+                        ["web", "throttle:capell-live-poll-vote"],
+                        "Capell\\WidgetLivePoll\\Http\\Controllers\\PollVoteController",
+                        {
+                            "as": "capell.widget-live-poll.vote",
+                            "domain": null,
+                            "prefix": "_capell/widget-polls/{reference}",
+                            "where": []
+                        }
+                    ],
+                    [
+                        "capell.widget-live-poll.results",
+                        "_capell/widget-polls/{reference}/results",
+                        ["GET", "HEAD"],
+                        ["web", "throttle:capell-live-poll-results"],
+                        "Capell\\WidgetLivePoll\\Http\\Controllers\\PollResultsController",
+                        {
+                            "as": "capell.widget-live-poll.results",
+                            "domain": null,
+                            "prefix": "_capell/widget-polls/{reference}",
+                            "where": []
+                        }
+                    ]
+                ],
+                "schedule": [
+                    [
+                        "'<php>' 'artisan' capell:polls:prune-voters",
+                        "0 0 * * *",
+                        null,
+                        true,
+                        null
+                    ]
+                ],
+                "tagged-consumers": {
+                    "capell.upgrade-tasks": [
+                        "Capell\\ExtraWidgets\\Upgrade\\EnableExtraWidgetsUpgradeTask"
+                    ]
+                },
+                "tags": {
+                    "capell.upgrade-tasks": [
+                        "Capell\\ExtraWidgets\\Upgrade\\EnableExtraWidgetsUpgradeTask"
+                    ]
+                },
+                "views": {
+                    "capell-widget-audio-playlist": [
+                        "<package>/resources/modules/audio-playlist/views"
+                    ],
+                    "capell-widget-before-after": [
+                        "<package>/resources/modules/before-after/views"
+                    ],
+                    "capell-widget-content-reveal": [
+                        "<package>/resources/modules/content-reveal/views"
+                    ],
+                    "capell-widget-countdown": [
+                        "<package>/resources/modules/countdown/views"
+                    ],
+                    "capell-widget-data-chart": [
+                        "<package>/resources/modules/data-chart/views"
+                    ],
+                    "capell-widget-hotspots": [
+                        "<package>/resources/modules/hotspots/views"
+                    ],
+                    "capell-widget-live-poll": [
+                        "<package>/resources/modules/live-poll/views"
+                    ],
+                    "capell-widget-location-map": [
+                        "<package>/resources/modules/location-map/views"
+                    ],
+                    "capell-widget-slideshow": [
+                        "<package>/resources/modules/slideshow/views"
+                    ],
+                    "capell-widget-youtube": [
+                        "<package>/resources/modules/youtube/views"
+                    ]
+                }
+            },
+            "uninstalledSurfaces": {
+                "commands": {
+                    "capell:polls:prune-voters": "Capell\\WidgetLivePoll\\Console\\Commands\\PrunePollVotersCommand"
+                },
+                "config-defaults": {
+                    "capell-widget-live-poll.php": {
+                        "daily_votes_per_address": 25,
+                        "live_origin": null
+                    }
+                },
+                "config-keys": [
+                    "capell-widget-live-poll",
+                    "capell-widget-live-poll.daily_votes_per_address",
+                    "capell-widget-live-poll.live_origin"
+                ],
+                "config-values": {
+                    "app.providers": [
+                        "Capell\\ExtraWidgets\\Providers\\ExtraWidgetsServiceProvider",
+                        "Capell\\WidgetAudioPlaylist\\Providers\\WidgetAudioPlaylistServiceProvider",
+                        "Capell\\WidgetBeforeAfter\\Providers\\WidgetBeforeAfterServiceProvider",
+                        "Capell\\WidgetContentReveal\\Providers\\WidgetContentRevealServiceProvider",
+                        "Capell\\WidgetCountdown\\Providers\\WidgetCountdownServiceProvider",
+                        "Capell\\WidgetDataChart\\Providers\\WidgetDataChartServiceProvider",
+                        "Capell\\WidgetHotspots\\Providers\\WidgetHotspotsServiceProvider",
+                        "Capell\\WidgetLivePoll\\Providers\\WidgetLivePollServiceProvider",
+                        "Capell\\WidgetLocationMap\\Providers\\WidgetLocationMapServiceProvider",
+                        "Capell\\WidgetSlideshow\\Providers\\WidgetSlideshowServiceProvider",
+                        "Capell\\WidgetYouTube\\Providers\\WidgetYouTubeServiceProvider",
+                        "Capell\\WidgetLivePoll\\Providers\\MigrationMetadataServiceProvider"
+                    ]
+                },
+                "registries": {
+                    "Capell\\Core\\Support\\Migration\\MigrationRootRegistry": {
+                        "roots": {
+                            "capell-app/extra-widgets": [
+                                {
+                                    "root": "<package>/src/Widgets/LivePoll/Providers/../../../../database/migrations",
+                                    "tables": {
+                                        "2026_07_09_000001_create_capell_polls_table": "capell_polls",
+                                        "2026_07_09_000002_create_capell_poll_options_table": "capell_poll_options",
+                                        "2026_07_09_000003_create_capell_poll_votes_table": "capell_poll_votes"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "tagged-consumers": {
+                    "capell.upgrade-tasks": [
+                        "Capell\\ExtraWidgets\\Upgrade\\EnableExtraWidgetsUpgradeTask"
+                    ]
+                },
+                "tags": {
+                    "capell.upgrade-tasks": [
+                        "Capell\\ExtraWidgets\\Upgrade\\EnableExtraWidgetsUpgradeTask"
+                    ]
+                },
+                "views": {
+                    "capell-widget-audio-playlist": [
+                        "<package>/resources/modules/audio-playlist/views"
+                    ],
+                    "capell-widget-before-after": [
+                        "<package>/resources/modules/before-after/views"
+                    ],
+                    "capell-widget-content-reveal": [
+                        "<package>/resources/modules/content-reveal/views"
+                    ],
+                    "capell-widget-countdown": [
+                        "<package>/resources/modules/countdown/views"
+                    ],
+                    "capell-widget-data-chart": [
+                        "<package>/resources/modules/data-chart/views"
+                    ],
+                    "capell-widget-hotspots": [
+                        "<package>/resources/modules/hotspots/views"
+                    ],
+                    "capell-widget-live-poll": [
+                        "<package>/resources/modules/live-poll/views"
+                    ],
+                    "capell-widget-location-map": [
+                        "<package>/resources/modules/location-map/views"
+                    ],
+                    "capell-widget-slideshow": [
+                        "<package>/resources/modules/slideshow/views"
+                    ],
+                    "capell-widget-youtube": [
+                        "<package>/resources/modules/youtube/views"
+                    ]
+                }
+            },
+            "removableUninstalledSurfaces": []
+        }
+    }
+}

@@ -1,0 +1,76 @@
+{
+    "name": "capell-app/extra-widgets",
+    "description": "Ten Layout Builder page widgets for Capell, from slideshows and countdowns to live polls and YouTube videos.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "capell-app/admin": "^1.0",
+        "capell-app/core": "^1.0.92",
+        "capell-app/frontend": "^1.0.79",
+        "capell-app/layout-builder": "^1.0.44",
+        "laravel/framework": "^12.0 || ^13.0",
+        "lorisleiva/laravel-actions": "^2.8",
+        "spatie/laravel-package-tools": "^1.0"
+    },
+    "suggest": {
+        "capell-app/privacy-center": "Lets the YouTube and location map widgets respect visitor consent choices."
+    },
+    "replace": {
+        "capell-app/widget-showcase": "self.version",
+        "capell-app/widget-audio-playlist": "self.version",
+        "capell-app/widget-before-after": "self.version",
+        "capell-app/widget-content-reveal": "self.version",
+        "capell-app/widget-countdown": "self.version",
+        "capell-app/widget-data-chart": "self.version",
+        "capell-app/widget-hotspots": "self.version",
+        "capell-app/widget-live-poll": "self.version",
+        "capell-app/widget-location-map": "self.version",
+        "capell-app/widget-slideshow": "self.version",
+        "capell-app/widget-youtube": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "Capell\\ExtraWidgets\\": "src/",
+            "Capell\\WidgetAudioPlaylist\\": "src/Widgets/AudioPlaylist/",
+            "Capell\\WidgetBeforeAfter\\": "src/Widgets/BeforeAfter/",
+            "Capell\\WidgetContentReveal\\": "src/Widgets/ContentReveal/",
+            "Capell\\WidgetCountdown\\": "src/Widgets/Countdown/",
+            "Capell\\WidgetDataChart\\": "src/Widgets/DataChart/",
+            "Capell\\WidgetHotspots\\": "src/Widgets/Hotspots/",
+            "Capell\\WidgetLivePoll\\": "src/Widgets/LivePoll/",
+            "Capell\\WidgetLocationMap\\": "src/Widgets/LocationMap/",
+            "Capell\\WidgetSlideshow\\": "src/Widgets/Slideshow/",
+            "Capell\\WidgetYouTube\\": "src/Widgets/YouTube/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Capell\\ExtraWidgets\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Capell\\ExtraWidgets\\Providers\\ExtraWidgetsServiceProvider",
+                "Capell\\WidgetAudioPlaylist\\Providers\\WidgetAudioPlaylistServiceProvider",
+                "Capell\\WidgetBeforeAfter\\Providers\\WidgetBeforeAfterServiceProvider",
+                "Capell\\WidgetContentReveal\\Providers\\WidgetContentRevealServiceProvider",
+                "Capell\\WidgetCountdown\\Providers\\WidgetCountdownServiceProvider",
+                "Capell\\WidgetDataChart\\Providers\\WidgetDataChartServiceProvider",
+                "Capell\\WidgetHotspots\\Providers\\WidgetHotspotsServiceProvider",
+                "Capell\\WidgetLivePoll\\Providers\\WidgetLivePollServiceProvider",
+                "Capell\\WidgetLocationMap\\Providers\\WidgetLocationMapServiceProvider",
+                "Capell\\WidgetSlideshow\\Providers\\WidgetSlideshowServiceProvider",
+                "Capell\\WidgetYouTube\\Providers\\WidgetYouTubeServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "prefer-stable": true
+}

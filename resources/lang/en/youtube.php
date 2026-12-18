@@ -1,0 +1,5 @@
+<?php
+
+declare(strict_types=1);
+
+return ['invalid_url' => 'Enter a valid YouTube watch, short or embed URL.', 'label' => 'YouTube video', 'url' => 'YouTube URL', 'poster' => 'Local poster image', 'title' => 'Video title', 'title_helper' => 'A short name for the video. Screen readers read it out.', 'url_helper' => 'Paste the video address. The video code on its own also works.', 'caption' => 'Caption', 'transcript' => 'Transcript', 'transcript_helper' => 'Shown below the video for visitors who cannot or prefer not to watch it.', 'captions_on' => 'Show captions by default', 'captions_on_helper' => 'Turns YouTube captions on when playback starts, where the video has them.', 'caption_language' => 'Caption language', 'caption_language_helper' => 'A language code such as en or fr-CA. Leave empty to use the player default.', 'transcript_heading' => 'Transcript', 'play' => 'Play video', 'play_named' => 'Play :title', 'watch_on_youtube' => 'Watch :title on YouTube', 'privacy_denied' => 'Video playback is disabled by your privacy choices.'];

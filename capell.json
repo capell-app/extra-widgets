@@ -1,0 +1,516 @@
+{
+    "manifest-version": 3,
+    "name": "capell-app/extra-widgets",
+    "slug": "extra-widgets",
+    "displayName": "Extra widgets",
+    "kind": "package",
+    "capellApiVersion": "^1.0",
+    "version": "1.0.0",
+    "launchStatus": "preview",
+    "description": "Ten page widgets in one package, covering images, audio, video, charts, maps, polls, countdowns and pop-up cards.",
+    "product": {
+        "group": "Capell Essentials",
+        "tier": "free",
+        "bundle": "foundation"
+    },
+    "namespace": "Capell\\ExtraWidgets",
+    "surfaces": ["admin", "frontend", "console"],
+    "dependencies": {
+        "requires": [
+            "capell-app/admin",
+            "capell-app/core",
+            "capell-app/frontend",
+            "capell-app/layout-builder"
+        ],
+        "supports": ["capell-app/privacy-center"],
+        "conflicts": []
+    },
+    "privacy": {
+        "purposes": {
+            "openstreetmap": "functional",
+            "youtube": "marketing"
+        }
+    },
+    "providers": {
+        "metadata": [
+            "Capell\\WidgetLivePoll\\Providers\\MigrationMetadataServiceProvider"
+        ],
+        "install": [],
+        "runtime": [
+            "Capell\\ExtraWidgets\\Providers\\ExtraWidgetsServiceProvider",
+            "Capell\\WidgetAudioPlaylist\\Providers\\WidgetAudioPlaylistServiceProvider",
+            "Capell\\WidgetBeforeAfter\\Providers\\WidgetBeforeAfterServiceProvider",
+            "Capell\\WidgetContentReveal\\Providers\\WidgetContentRevealServiceProvider",
+            "Capell\\WidgetCountdown\\Providers\\WidgetCountdownServiceProvider",
+            "Capell\\WidgetDataChart\\Providers\\WidgetDataChartServiceProvider",
+            "Capell\\WidgetHotspots\\Providers\\WidgetHotspotsServiceProvider",
+            "Capell\\WidgetLivePoll\\Providers\\WidgetLivePollServiceProvider",
+            "Capell\\WidgetLocationMap\\Providers\\WidgetLocationMapServiceProvider",
+            "Capell\\WidgetSlideshow\\Providers\\WidgetSlideshowServiceProvider",
+            "Capell\\WidgetYouTube\\Providers\\WidgetYouTubeServiceProvider"
+        ],
+        "admin": [],
+        "frontend": []
+    },
+    "contributes": [
+        {
+            "type": "content-widget",
+            "key": "capell-app.audio-playlist",
+            "class": "Capell\\WidgetAudioPlaylist\\WidgetAudioPlaylistContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-audio-playlist",
+            "class": "Capell\\WidgetAudioPlaylist\\WidgetAudioPlaylistContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.before-after",
+            "class": "Capell\\WidgetBeforeAfter\\WidgetBeforeAfterContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-before-after",
+            "class": "Capell\\WidgetBeforeAfter\\WidgetBeforeAfterContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.content-reveal",
+            "class": "Capell\\WidgetContentReveal\\WidgetContentRevealContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-content-reveal",
+            "class": "Capell\\WidgetContentReveal\\WidgetContentRevealContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.countdown",
+            "class": "Capell\\WidgetCountdown\\WidgetCountdownContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-countdown",
+            "class": "Capell\\WidgetCountdown\\WidgetCountdownContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.data-chart",
+            "class": "Capell\\WidgetDataChart\\WidgetDataChartContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-data-chart",
+            "class": "Capell\\WidgetDataChart\\WidgetDataChartContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.hotspots",
+            "class": "Capell\\WidgetHotspots\\WidgetHotspotsContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-hotspots",
+            "class": "Capell\\WidgetHotspots\\WidgetHotspotsContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.live-poll",
+            "class": "Capell\\WidgetLivePoll\\WidgetLivePollContribution"
+        },
+        {
+            "type": "scheduled-job",
+            "class": "Capell\\WidgetLivePoll\\Manifest\\LivePollPruneScheduleContribution",
+            "command": "capell:polls:prune-voters",
+            "frequency": "daily"
+        },
+        {
+            "type": "migration",
+            "class": "Capell\\WidgetLivePoll\\Manifest\\WidgetLivePollMigrationsContribution",
+            "migrationFiles": [
+                "2026_07_09_000001_create_capell_polls_table",
+                "2026_07_09_000002_create_capell_poll_options_table",
+                "2026_07_09_000003_create_capell_poll_votes_table",
+                "2026_10_04_000001_remove_implicit_timestamp_updates_from_widget_live_poll"
+            ]
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-live-poll",
+            "class": "Capell\\WidgetLivePoll\\WidgetLivePollContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.location-map",
+            "class": "Capell\\WidgetLocationMap\\WidgetLocationMapContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-location-map",
+            "class": "Capell\\WidgetLocationMap\\WidgetLocationMapContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.slideshow",
+            "class": "Capell\\WidgetSlideshow\\WidgetSlideshowContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-slideshow",
+            "class": "Capell\\WidgetSlideshow\\WidgetSlideshowContribution"
+        },
+        {
+            "type": "content-widget",
+            "key": "capell-app.youtube",
+            "class": "Capell\\WidgetYouTube\\WidgetYouTubeContribution"
+        },
+        {
+            "type": "asset",
+            "key": "resource-group:capell-app.widget-youtube",
+            "class": "Capell\\WidgetYouTube\\WidgetYouTubeContribution"
+        }
+    ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
+    "database": {
+        "migrations": true,
+        "settings": false,
+        "requiredTables": [
+            "capell_polls",
+            "capell_poll_options",
+            "capell_poll_votes"
+        ]
+    },
+    "commands": {
+        "install": null,
+        "setup": null,
+        "setupParams": [],
+        "demo": null,
+        "doctor": null
+    },
+    "settings": [],
+    "permissions": [],
+    "capabilities": ["frontend-surface"],
+    "security": {
+        "riskTier": "standard",
+        "publicSurface": {
+            "routeNames": [
+                "GET /_capell/widget-polls/{reference}/bootstrap (capell.widget-live-poll.bootstrap)",
+                "GET /_capell/widget-polls/{reference}/results (capell.widget-live-poll.results)",
+                "POST /_capell/widget-polls/{reference}/vote (capell.widget-live-poll.vote)"
+            ],
+            "auth": "public",
+            "csrfExemptRoutes": [],
+            "signedRoutes": [],
+            "tokenizedRoutes": [],
+            "webhookRoutes": [],
+            "throttledRoutes": [
+                "GET /_capell/widget-polls/{reference}/bootstrap (capell.widget-live-poll.bootstrap)",
+                "GET /_capell/widget-polls/{reference}/results (capell.widget-live-poll.results)",
+                "POST /_capell/widget-polls/{reference}/vote (capell.widget-live-poll.vote)"
+            ]
+        },
+        "sensitiveData": {
+            "encryptedFields": [],
+            "hashedTokenFields": ["capell_poll_votes.voter_hash"],
+            "redactedOutputClasses": [],
+            "plaintextJustifications": []
+        },
+        "publicOutput": {
+            "cacheSafe": true,
+            "forbidAuthoringSurface": true,
+            "forbidSecrets": true,
+            "forbidPublicBladeQueries": true
+        },
+        "externalHttpClients": {
+            "requiresTimeouts": false,
+            "requiresSecretRedaction": false,
+            "clients": []
+        },
+        "adminSurface": {
+            "authorization": "panel-auth",
+            "permissions": []
+        }
+    },
+    "performance": {
+        "frontendRenderBudgetMs": 15,
+        "adminQueryBudget": 3,
+        "cacheTags": [
+            "extra-widgets",
+            "widget-audio-playlist",
+            "widget-before-after",
+            "widget-content-reveal",
+            "widget-countdown",
+            "widget-data-chart",
+            "widget-hotspots",
+            "widget-live-poll",
+            "widget-location-map",
+            "widget-slideshow",
+            "widget-youtube"
+        ],
+        "cacheSafety": {
+            "cacheable": true,
+            "variesBy": ["theme"],
+            "sensitiveOutput": false,
+            "invalidationSources": [
+                {
+                    "model": "Capell\\Core\\Models\\Page",
+                    "events": [
+                        "created",
+                        "updated",
+                        "deleted",
+                        "restored",
+                        "forceDeleted"
+                    ]
+                },
+                {
+                    "model": "Capell\\Core\\Models\\Media",
+                    "events": [
+                        "created",
+                        "updated",
+                        "deleted",
+                        "restored",
+                        "forceDeleted"
+                    ]
+                },
+                {
+                    "model": "Capell\\WidgetLivePoll\\Models\\Poll",
+                    "events": ["created", "updated", "deleted"]
+                },
+                {
+                    "model": "Capell\\WidgetLivePoll\\Models\\PollOption",
+                    "events": ["created", "updated", "deleted"]
+                },
+                {
+                    "model": "Capell\\Core\\Models\\Theme",
+                    "events": ["updated"]
+                }
+            ],
+            "queueInvalidation": false
+        }
+    },
+    "healthChecks": [
+        {
+            "key": "widget-audio-playlist.package-health",
+            "label": "Audio Playlist widget package health",
+            "class": "Capell\\WidgetAudioPlaylist\\Health\\WidgetAudioPlaylistHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-before-after.package-health",
+            "label": "Before and After widget package health",
+            "class": "Capell\\WidgetBeforeAfter\\Health\\WidgetBeforeAfterHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-content-reveal.package-health",
+            "label": "Content Reveal widget package health",
+            "class": "Capell\\WidgetContentReveal\\Health\\WidgetContentRevealHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-countdown.package-health",
+            "label": "Countdown widget package health",
+            "class": "Capell\\WidgetCountdown\\Health\\WidgetCountdownHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-data-chart.package-health",
+            "label": "Data Chart widget package health",
+            "class": "Capell\\WidgetDataChart\\Health\\WidgetDataChartHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-hotspots.package-health",
+            "label": "Hotspots widget package health",
+            "class": "Capell\\WidgetHotspots\\Health\\WidgetHotspotsHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-live-poll.package-health",
+            "label": "Live Poll widget package health",
+            "class": "Capell\\WidgetLivePoll\\Health\\WidgetLivePollHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-location-map.package-health",
+            "label": "Location Map widget package health",
+            "class": "Capell\\WidgetLocationMap\\Health\\WidgetLocationMapHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-slideshow.package-health",
+            "label": "Slideshow widget package health",
+            "class": "Capell\\WidgetSlideshow\\Health\\WidgetSlideshowHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        },
+        {
+            "key": "widget-youtube.package-health",
+            "label": "YouTube widget package health",
+            "class": "Capell\\WidgetYouTube\\Health\\WidgetYouTubeHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        }
+    ],
+    "commercial": {
+        "proposedLicense": "free",
+        "requestedCertification": "first-party",
+        "supportPolicy": "capell-first-party",
+        "privateDocsRequested": false
+    },
+    "marketplace": {
+        "summary": "Ten extra page widgets in one package, from a before and after slider to a countdown, chart, map and poll.",
+        "description": "Ten widgets for pages built in Layout Builder. It includes a before and after slider, numbered image points, a slideshow, an audio playlist, a YouTube video, a countdown, a chart, a location map, a live poll and pop-up cards. You choose which to place on a page. YouTube and the location map load nothing from outside services until a visitor asks, and the poll keeps its votes in your own database.",
+        "problem": "I want a full set of page widgets without finding and installing each package one by one.",
+        "outcome": "Ten page widgets arrive in one install and appear in the widget list.",
+        "faq": [
+            {
+                "question": "What do I get when I install Extra widgets?",
+                "answer": "Ten page widgets for Layout Builder. There is nothing to configure for the package, and each widget has its own settings when you add it to a page."
+            },
+            {
+                "question": "Which widgets are included?",
+                "answer": "Before and after, hotspots, slideshow, audio playlist, YouTube, countdown, data chart, location map, live poll and content reveal."
+            },
+            {
+                "question": "What do the widgets need?",
+                "answer": "Every widget needs Layout Builder, the page builder, so editors can add it to a page."
+            },
+            {
+                "question": "Can I install only some of the widgets?",
+                "answer": "No. They ship together. Widgets you never place on a page add nothing to it."
+            },
+            {
+                "question": "What happens to poll votes if I uninstall it?",
+                "answer": "They stay in your database. Uninstalling keeps the poll tables."
+            }
+        ],
+        "screenshots": [
+            {
+                "path": "docs/assets/marketplace/listing-extra-widgets-installed.png",
+                "alt": "Part of a public page with the foot of a patterned bar chart, a Chart data line and a corridor photo with two numbered dots",
+                "caption": "A chart and a photo with numbered dots, from two of the widgets, share one public page."
+            },
+            {
+                "path": "docs/assets/marketplace/extension-card.svg",
+                "alt": "Marketplace card with a grid of ten small tiles for the widgets in the package",
+                "caption": "The package adds ten widgets to the Layout Builder widget list."
+            }
+        ],
+        "categories": ["foundation", "frontend"]
+    },
+    "contributionTraceability": {
+        "contributions": [
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-audio-playlist",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.audio-playlist",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-before-after",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.before-after",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-content-reveal",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.content-reveal",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-countdown",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.countdown",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-data-chart",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.data-chart",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-hotspots",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.hotspots",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-live-poll",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.live-poll",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-location-map",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.location-map",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-slideshow",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.slideshow",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "asset",
+                "key": "resource-group:capell-app.widget-youtube",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "capell-app.youtube",
+                "providerBucket": "runtime"
+            }
+        ]
+    }
+}

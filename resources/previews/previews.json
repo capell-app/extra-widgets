@@ -1,0 +1,44 @@
+{
+    "previews": [
+        {
+            "widget": "capell-app.audio-playlist",
+            "path": "resources/previews/audio-playlist.webp"
+        },
+        {
+            "widget": "capell-app.before-after",
+            "path": "resources/previews/before-after.webp"
+        },
+        {
+            "widget": "capell-app.content-reveal",
+            "path": "resources/previews/content-reveal.webp"
+        },
+        {
+            "widget": "capell-app.countdown",
+            "path": "resources/previews/countdown.webp"
+        },
+        {
+            "widget": "capell-app.data-chart",
+            "path": "resources/previews/data-chart.webp"
+        },
+        {
+            "widget": "capell-app.hotspots",
+            "path": "resources/previews/hotspots.webp"
+        },
+        {
+            "widget": "capell-app.live-poll",
+            "path": "resources/previews/live-poll.webp"
+        },
+        {
+            "widget": "capell-app.location-map",
+            "path": "resources/previews/location-map.webp"
+        },
+        {
+            "widget": "capell-app.slideshow",
+            "path": "resources/previews/slideshow.webp"
+        },
+        {
+            "widget": "capell-app.youtube",
+            "path": "resources/previews/youtube.webp"
+        }
+    ]
+}

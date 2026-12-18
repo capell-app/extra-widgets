@@ -1,0 +1,8 @@
+{
+    "audience": "site owners and developers adding the ten widgets to a Capell site",
+    "prerequisites": "Layout Builder is installed. Running `composer require` only downloads the package; the widgets stay inactive until the package is installed in Capell.",
+    "destination": "/admin/extensions",
+    "task": "Install **Extra widgets**, or run `php artisan capell:extension-install capell-app/extra-widgets`.",
+    "expectedResult": "All ten widgets appear by name in the Layout Builder widget list.",
+    "nextStep": "Open a page, click **Layout builder**, **Add widgets**, then choose a widget such as **Slideshow** or **Countdown**."
+}
