@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\WidgetLivePoll\Providers;
 
 use Capell\Core\Enums\PresentationLoadingStrategy;
+use Capell\Core\Events\Capabilities\PublishingWorkspaceTransitioned;
 use Capell\Core\Events\PageDeleted;
 use Capell\Core\Events\PageSaved;
 use Capell\ExtraWidgets\Providers\AbstractExtraWidgetServiceProvider;
@@ -77,6 +78,7 @@ final class WidgetLivePollServiceProvider extends AbstractExtraWidgetServiceProv
         $this->registerRateLimits();
         Event::listen(PageSaved::class, [SyncPublishedPollsListener::class, 'handleSaved']);
         Event::listen(PageDeleted::class, [SyncPublishedPollsListener::class, 'handleDeleted']);
+        Event::listen(PublishingWorkspaceTransitioned::class, [SyncPublishedPollsListener::class, 'handlePublished']);
         $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
             $schedule->command('capell:polls:prune-voters')->daily()->withoutOverlapping();
         });

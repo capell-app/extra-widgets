@@ -4,78 +4,102 @@ declare(strict_types=1);
 
 namespace Capell\WidgetLivePoll\Listeners;
 
+use Capell\Core\Events\Capabilities\PublishingWorkspaceTransitioned;
 use Capell\Core\Events\PageDeleted;
 use Capell\Core\Events\PageSaved;
-use Capell\WidgetLivePoll\Actions\SyncPublishedPollAction;
-use Capell\WidgetLivePoll\Data\LivePollInputData;
-use Capell\WidgetLivePoll\Data\PollPublicationData;
+use Capell\Core\Models\Translation;
+use Capell\WidgetLivePoll\Actions\SyncPagePollsAction;
 use Capell\WidgetLivePoll\Models\Poll;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Throwable;
 
 final class SyncPublishedPollsListener
 {
     public function handleSaved(PageSaved $event): void
     {
+        if ($event->page instanceof Model) {
+            $this->sync($event->page);
+        }
+    }
+
+    /**
+     * Publishing a workspace makes its staged pages live without saving them,
+     * and the event names no pages, so every page that has a poll is checked.
+     */
+    public function handlePublished(PublishingWorkspaceTransitioned $event): void
+    {
+        if ($event->transition->newState !== 'published') {
+            return;
+        }
+
         try {
-            $page = $event->page;
-            if (! $page instanceof Model) {
-                return;
+            $pageIds = [];
+            foreach (Poll::query()->where('is_active', true)->toBase()->distinct()->get(['pageable_type', 'pageable_id']) as $row) {
+                $pageIds[$row->pageable_type][] = $row->pageable_id;
             }
 
-            $siteId = $page->getAttribute('site_id');
-            $pageId = $page->getKey();
-            $languageId = $event->formData['language_id'] ?? data_get($event->formData, 'translation.language_id');
-            if (! is_int($siteId) || ! is_int($pageId) || ! is_int($languageId)) {
-                return;
+            $translations = Translation::query()->withoutGlobalScopes()->whereNull('deleted_at')->where('content', 'like', '%' . SyncPagePollsAction::WIDGET_KEY . '%');
+            foreach ($translations->toBase()->distinct()->get(['translatable_type', 'translatable_id']) as $row) {
+                $pageIds[$row->translatable_type][] = $row->translatable_id;
             }
-
-            $seen = [];
-            foreach ($this->widgets($event->formData) as $widget) {
-                $instanceId = data_get($widget, 'data.__capell.instance_id') ?? data_get($widget, '__capell.instance_id');
-                $state = $widget['data'] ?? $widget;
-                if (! is_string($instanceId) || ! is_array($state)) {
-                    continue;
-                }
-
-                $input = LivePollInputData::validateAndCreate($state);
-                SyncPublishedPollAction::run(new PollPublicationData(siteId: $siteId, pageableType: $page->getMorphClass(), pageableId: $pageId, languageId: $languageId, widgetInstanceId: $instanceId, question: $input->question, options: $input->options, opensAt: $input->opensAt, closesAt: $input->closesAt, resultsVisibility: $input->resultsVisibility));
-                $seen[] = $instanceId;
-            }
-
-            Poll::query()->where('site_id', $siteId)->where('pageable_type', $page->getMorphClass())->where('pageable_id', $pageId)->where('language_id', $languageId)->when($seen !== [], static fn ($query) => $query->whereNotIn('widget_instance_id', $seen))->update(['is_active' => false]);
         } catch (Throwable $throwable) {
             report($throwable);
+
+            return;
+        }
+
+        foreach ($pageIds as $type => $ids) {
+            $model = Relation::getMorphedModel($type) ?? $type;
+            if (! is_a($model, Model::class, true)) {
+                continue;
+            }
+
+            (new $model)->newQueryWithoutScopes()->whereKey(array_unique($ids))->eachById(function (Model $page): void {
+                if (SyncPagePollsAction::isStagedCopy($page)) {
+                    return;
+                }
+
+                if (($page->getAttributes()['deleted_at'] ?? null) === null) {
+                    $this->sync($page);
+
+                    return;
+                }
+
+                $this->syncReplacement($page);
+            });
         }
     }
 
     public function handleDeleted(PageDeleted $event): void
     {
-        $page = $event->page;
-        if (! $page instanceof Model) {
-            return;
+        if ($event->page instanceof Model) {
+            $this->deactivate($event->page);
         }
-
-        Poll::query()->where('pageable_type', $page->getMorphClass())->where('pageable_id', $page->getKey())->update(['is_active' => false]);
     }
 
-    /** @return list<array<string, mixed>> */
-    private function widgets(mixed $value): array
+    private function syncReplacement(Model $replaced): void
     {
-        if (! is_array($value)) {
-            return [];
-        }
+        $uuid = $replaced->getAttributes()['uuid'] ?? null;
+        $live = is_string($uuid) && $uuid !== ''
+            ? $replaced->newQueryWithoutScopes()->where('uuid', $uuid)->whereNull('deleted_at')->get()->reject(SyncPagePollsAction::isStagedCopy(...))->first()
+            : null;
 
-        $widgets = [];
-        $key = $value['type'] ?? $value['widget_key'] ?? $value['key'] ?? null;
-        if ($key === 'capell-app.live-poll') {
-            $widgets[] = $value;
-        }
+        $live instanceof Model ? $this->sync($live) : $this->deactivate($replaced);
+    }
 
-        foreach ($value as $child) {
-            $widgets = array_merge($widgets, $this->widgets($child));
+    private function sync(Model $page): void
+    {
+        try {
+            SyncPagePollsAction::run($page);
+        } catch (Throwable $throwable) {
+            // Saving or publishing the page must not fail because of a poll.
+            report($throwable);
         }
+    }
 
-        return $widgets;
+    private function deactivate(Model $page): void
+    {
+        Poll::query()->where('pageable_type', $page->getMorphClass())->where('pageable_id', $page->getKey())->update(['is_active' => false]);
     }
 }

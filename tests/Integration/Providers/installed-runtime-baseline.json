@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "fa6b2cb681bd998019e855c96708caf34374ecc2",
+                "commit": "48acf7e7e9f84dc85ec3ebc7e65e03cb72200d69",
                 "providers": {
                     "Providers/AbstractExtraWidgetServiceProvider.php": "f988adaf79f0bac45cf26c413c7456752d44f5317376ad15cd9c67152b967689",
                     "Providers/ExtraWidgetsServiceProvider.php": "e5d28265d097230fa2a41ea330f17a492c3f46aebfb61fcd7e638cf1f594c3f7",
@@ -16,7 +16,7 @@
                     "Widgets/DataChart/Providers/WidgetDataChartServiceProvider.php": "148687592c4468a9af869279ec7972097ee4caf116bf7731f2b1c2eb04a1a8b7",
                     "Widgets/Hotspots/Providers/WidgetHotspotsServiceProvider.php": "fe66f295f31c04fc94a480da7664b3a3ed54802120b8dc8cfb47fc51114a1fa0",
                     "Widgets/LivePoll/Providers/MigrationMetadataServiceProvider.php": "d38667037fbd311e23294175156e730608cd0ce3f9081f54634c8439c17625b6",
-                    "Widgets/LivePoll/Providers/WidgetLivePollServiceProvider.php": "f124c02584fc409b7f69e2bd3ea4c6ad2f5debeca3af9bc72f202e77e2c3d59d",
+                    "Widgets/LivePoll/Providers/WidgetLivePollServiceProvider.php": "c429435da0e2bf1ae45e570ec62d05588beead2e27b019d6324578beb2d19435",
                     "Widgets/LocationMap/Providers/WidgetLocationMapServiceProvider.php": "b799edfcbfbbed1884051bc9c003b8ff97ee43d0289a770dceec8306fbf354bb",
                     "Widgets/Slideshow/Providers/WidgetSlideshowServiceProvider.php": "617b9870108bd951506931e90b7090b3b4354edfdbba93fb900d78f713c3b2a5",
                     "Widgets/YouTube/Providers/WidgetYouTubeServiceProvider.php": "1b0d4740f0468c5d7162d88202994856864ecf070eeb44cc3f3feeca03903b6b"
@@ -68,6 +68,12 @@
                     ]
                 },
                 "listeners": {
+                    "Capell\\Core\\Events\\Capabilities\\PublishingWorkspaceTransitioned": [
+                        [
+                            "Capell\\WidgetLivePoll\\Listeners\\SyncPublishedPollsListener",
+                            "handlePublished"
+                        ]
+                    ],
                     "Capell\\Core\\Events\\PageDeleted": [
                         [
                             "Capell\\WidgetLivePoll\\Listeners\\SyncPublishedPollsListener",

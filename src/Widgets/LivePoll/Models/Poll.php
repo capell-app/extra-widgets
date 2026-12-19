@@ -15,6 +15,8 @@ use Override;
 /**
  * @property int $id
  * @property int $site_id
+ * @property string $pageable_type
+ * @property int $pageable_id
  * @property int $language_id
  * @property string $widget_instance_id
  * @property string $question

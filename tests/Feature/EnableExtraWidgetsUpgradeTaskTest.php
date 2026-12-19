@@ -16,7 +16,7 @@ beforeEach(function (): void {
     $this->app->register(ExtraWidgetsServiceProvider::class);
 });
 
-function recordExtension(string $name, ExtensionStatusEnum $status): void
+function recordExtraWidgetsExtension(string $name, ExtensionStatusEnum $status): void
 {
     CapellExtension::query()->create(['composer_name' => $name, 'name' => $name, 'status' => $status, 'installed_at' => now()]);
 }
@@ -34,8 +34,8 @@ it('is run by capell:upgrade even before Extra widgets is installed', function (
 });
 
 it('turns Extra widgets on for a site that had one of the old widget packages, then clears the old records', function (string $former): void {
-    recordExtension($former, ExtensionStatusEnum::Enabled);
-    recordExtension('capell-app/unrelated', ExtensionStatusEnum::Enabled);
+    recordExtraWidgetsExtension($former, ExtensionStatusEnum::Enabled);
+    recordExtraWidgetsExtension('capell-app/unrelated', ExtensionStatusEnum::Enabled);
     InstallPackageAction::shouldRun()->once()->withArgs(static fn (PackageData $package): bool => $package->name === 'capell-app/extra-widgets');
 
     expect(runExtraWidgetsTask())->toBeTrue()
@@ -44,7 +44,7 @@ it('turns Extra widgets on for a site that had one of the old widget packages, t
 })->with(['capell-app/widget-showcase', 'capell-app/widget-youtube', 'capell-app/widget-live-poll']);
 
 it('leaves the widgets working after the real install', function (): void {
-    recordExtension('capell-app/widget-youtube', ExtensionStatusEnum::Enabled);
+    recordExtraWidgetsExtension('capell-app/widget-youtube', ExtensionStatusEnum::Enabled);
 
     expect(runExtraWidgetsTask())->toBeTrue()
         ->and(CapellExtension::query()->where('composer_name', 'capell-app/extra-widgets')->value('status'))->toBe(ExtensionStatusEnum::Enabled)
@@ -54,15 +54,15 @@ it('leaves the widgets working after the real install', function (): void {
 });
 
 it('tries again after an earlier attempt failed', function (): void {
-    recordExtension('capell-app/widget-countdown', ExtensionStatusEnum::Enabled);
-    recordExtension('capell-app/extra-widgets', ExtensionStatusEnum::Failed);
+    recordExtraWidgetsExtension('capell-app/widget-countdown', ExtensionStatusEnum::Enabled);
+    recordExtraWidgetsExtension('capell-app/extra-widgets', ExtensionStatusEnum::Failed);
     InstallPackageAction::shouldRun()->once();
 
     expect(runExtraWidgetsTask())->toBeTrue();
 });
 
 it('keeps the old record when the install fails, so the next upgrade can retry', function (): void {
-    recordExtension('capell-app/widget-countdown', ExtensionStatusEnum::Enabled);
+    recordExtraWidgetsExtension('capell-app/widget-countdown', ExtensionStatusEnum::Enabled);
     InstallPackageAction::shouldRun()->once()->andThrow(new RuntimeException('Migration failed.'));
 
     expect(runExtraWidgetsTask(...))->toThrow(RuntimeException::class, 'Migration failed.')
@@ -71,11 +71,11 @@ it('keeps the old record when the install fails, so the next upgrade can retry',
 
 it('leaves Extra widgets alone when nobody was using the old packages or it was turned off on purpose', function (?ExtensionStatusEnum $former, ?ExtensionStatusEnum $current): void {
     if ($former instanceof ExtensionStatusEnum) {
-        recordExtension('capell-app/widget-slideshow', $former);
+        recordExtraWidgetsExtension('capell-app/widget-slideshow', $former);
     }
 
     if ($current instanceof ExtensionStatusEnum) {
-        recordExtension('capell-app/extra-widgets', $current);
+        recordExtraWidgetsExtension('capell-app/extra-widgets', $current);
     }
 
     InstallPackageAction::shouldNotRun();
