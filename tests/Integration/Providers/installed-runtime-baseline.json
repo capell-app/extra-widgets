@@ -5,10 +5,10 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "48acf7e7e9f84dc85ec3ebc7e65e03cb72200d69",
+                "commit": "56d77fcf2fdb71170fdfe505e63b030f1d3853c3",
                 "providers": {
                     "Providers/AbstractExtraWidgetServiceProvider.php": "f988adaf79f0bac45cf26c413c7456752d44f5317376ad15cd9c67152b967689",
-                    "Providers/ExtraWidgetsServiceProvider.php": "e5d28265d097230fa2a41ea330f17a492c3f46aebfb61fcd7e638cf1f594c3f7",
+                    "Providers/ExtraWidgetsServiceProvider.php": "052bb100598b8ff0c575e2c62ce60f27b2be0a7c65b6df93f79352308cdc4177",
                     "Widgets/AudioPlaylist/Providers/WidgetAudioPlaylistServiceProvider.php": "a7a5c31d0eec21a737ece2126cd193498bea64bf032038f6ae017c4a69e594b3",
                     "Widgets/BeforeAfter/Providers/WidgetBeforeAfterServiceProvider.php": "24971336ee7794d81d03bcefbfca155e5975c0bdb6a8dd2e48d3d8ec6569f637",
                     "Widgets/ContentReveal/Providers/WidgetContentRevealServiceProvider.php": "5a25f19be1ff80fdbba0cb0966e2a8001467a4376e2f3603a95c7e09d1aa60c2",
@@ -2078,11 +2078,17 @@
                     ]
                 ],
                 "tagged-consumers": {
+                    "capell.admin.block_picker_metadata_provider": [
+                        "Capell\\ExtraWidgets\\Support\\ExtraWidgetsBlockPickerMetadata"
+                    ],
                     "capell.upgrade-tasks": [
                         "Capell\\ExtraWidgets\\Upgrade\\EnableExtraWidgetsUpgradeTask"
                     ]
                 },
                 "tags": {
+                    "capell.admin.block_picker_metadata_provider": [
+                        "Capell\\ExtraWidgets\\Support\\ExtraWidgetsBlockPickerMetadata"
+                    ],
                     "capell.upgrade-tasks": [
                         "Capell\\ExtraWidgets\\Upgrade\\EnableExtraWidgetsUpgradeTask"
                     ]
