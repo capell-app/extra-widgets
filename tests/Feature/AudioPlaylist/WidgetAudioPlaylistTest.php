@@ -16,6 +16,7 @@ use Capell\LayoutBuilder\Data\WidgetExtensions\WidgetExtensionRenderContextData;
 use Capell\WidgetAudioPlaylist\Actions\ResolveAudioPlaylistPayloadsAction;
 use Capell\WidgetAudioPlaylist\Data\AudioPlaylistInputData;
 use Capell\WidgetAudioPlaylist\Data\AudioPlaylistRenderData;
+use Capell\WidgetAudioPlaylist\Data\AudioTrackRenderData;
 use Capell\WidgetAudioPlaylist\Health\WidgetAudioPlaylistHealthCheck;
 use Dom\HTMLDocument;
 use Illuminate\Contracts\Http\Kernel;
@@ -127,4 +128,11 @@ it('serves a srcset for wide artwork and keeps missing artwork plain, with no au
         ->and($images[0]->getAttribute('sizes'))->toBe('8rem')
         ->and($images[1]->hasAttribute('srcset'))->toBeFalse()
         ->and($html)->not->toContain('instance')->not->toContain(Storage::disk('public')->path(''));
+});
+
+it('keeps every letter of a transcript whole, and loses nothing to a broken byte', function (): void {
+    $track = static fn (string $transcript): AudioTrackRenderData => new AudioTrackRenderData('Long', 'Artist', 'audio/long.mp3', transcript: $transcript);
+
+    expect($track("Åsa Öberg\r\nsings\r\n\r\nВ горах\nхорошо\n\n🎉")->transcriptParagraphs())->toBe(["Åsa Öberg\r\nsings", "В горах\nхорошо", '🎉'])
+        ->and($track("Before \xC3\n\nAfter")->transcriptParagraphs())->toBe(["Before \xC3", 'After']);
 });

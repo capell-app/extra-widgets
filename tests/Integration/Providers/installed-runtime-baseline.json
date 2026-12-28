@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "56d77fcf2fdb71170fdfe505e63b030f1d3853c3",
+                "commit": "2ba8a72f8eab5311f1e6a0c8f77a1d3747e70ad8",
                 "providers": {
                     "Providers/AbstractExtraWidgetServiceProvider.php": "f988adaf79f0bac45cf26c413c7456752d44f5317376ad15cd9c67152b967689",
                     "Providers/ExtraWidgetsServiceProvider.php": "052bb100598b8ff0c575e2c62ce60f27b2be0a7c65b6df93f79352308cdc4177",
@@ -17,9 +17,9 @@
                     "Widgets/Hotspots/Providers/WidgetHotspotsServiceProvider.php": "fe66f295f31c04fc94a480da7664b3a3ed54802120b8dc8cfb47fc51114a1fa0",
                     "Widgets/LivePoll/Providers/MigrationMetadataServiceProvider.php": "d38667037fbd311e23294175156e730608cd0ce3f9081f54634c8439c17625b6",
                     "Widgets/LivePoll/Providers/WidgetLivePollServiceProvider.php": "c429435da0e2bf1ae45e570ec62d05588beead2e27b019d6324578beb2d19435",
-                    "Widgets/LocationMap/Providers/WidgetLocationMapServiceProvider.php": "b799edfcbfbbed1884051bc9c003b8ff97ee43d0289a770dceec8306fbf354bb",
+                    "Widgets/LocationMap/Providers/WidgetLocationMapServiceProvider.php": "b3836331d1419847e2b05db1a5a808f570c5bcbe8ebb2e691877381c8d427a14",
                     "Widgets/Slideshow/Providers/WidgetSlideshowServiceProvider.php": "617b9870108bd951506931e90b7090b3b4354edfdbba93fb900d78f713c3b2a5",
-                    "Widgets/YouTube/Providers/WidgetYouTubeServiceProvider.php": "1b0d4740f0468c5d7162d88202994856864ecf070eeb44cc3f3feeca03903b6b"
+                    "Widgets/YouTube/Providers/WidgetYouTubeServiceProvider.php": "2a7a529a381392e8a11b9c0e0fb85e4728f760951ebcc699279eef3c2fe10d99"
                 },
                 "configure": null
             },
@@ -858,7 +858,7 @@
                                                 "executionMode": "classic",
                                                 "handle": "capell-app/widget-location-map:widget-script",
                                                 "kind": "classic-script",
-                                                "loadingStrategy": "interaction",
+                                                "loadingStrategy": "visible",
                                                 "package": "capell-app/extra-widgets",
                                                 "placement": "head",
                                                 "source": [
@@ -964,7 +964,7 @@
                                                 "executionMode": "classic",
                                                 "handle": "capell-app/widget-youtube:widget-script",
                                                 "kind": "classic-script",
-                                                "loadingStrategy": "interaction",
+                                                "loadingStrategy": "visible",
                                                 "package": "capell-app/extra-widgets",
                                                 "placement": "head",
                                                 "source": [
@@ -1284,7 +1284,7 @@
                                     "executionMode": "classic",
                                     "handle": "capell-app/widget-location-map:widget-script",
                                     "kind": "classic-script",
-                                    "loadingStrategy": "interaction",
+                                    "loadingStrategy": "visible",
                                     "package": "capell-app/extra-widgets",
                                     "placement": "head",
                                     "source": [
@@ -1368,7 +1368,7 @@
                                     "executionMode": "classic",
                                     "handle": "capell-app/widget-youtube:widget-script",
                                     "kind": "classic-script",
-                                    "loadingStrategy": "interaction",
+                                    "loadingStrategy": "visible",
                                     "package": "capell-app/extra-widgets",
                                     "placement": "head",
                                     "source": [
@@ -1541,9 +1541,9 @@
                                     {
                                         "component": "capell-layout-builder::layout-widgets.extension-gated",
                                         "defaultInteractionTriggers": [],
-                                        "defaultLoadingStrategy": "interaction",
+                                        "defaultLoadingStrategy": "visible",
                                         "defaultPresentationSettings": {
-                                            "loading_strategy": "interaction"
+                                            "loading_strategy": "visible"
                                         },
                                         "key": "capell-app.location-map",
                                         "resourceGroupLoadingStrategies": [],
@@ -1575,9 +1575,9 @@
                                     {
                                         "component": "capell-layout-builder::layout-widgets.extension-gated",
                                         "defaultInteractionTriggers": [],
-                                        "defaultLoadingStrategy": "interaction",
+                                        "defaultLoadingStrategy": "visible",
                                         "defaultPresentationSettings": {
-                                            "loading_strategy": "interaction"
+                                            "loading_strategy": "visible"
                                         },
                                         "key": "capell-app.youtube",
                                         "resourceGroupLoadingStrategies": [],
@@ -1928,7 +1928,7 @@
                                     },
                                     "defaultInteractions": [],
                                     "defaultPresentationSettings": [],
-                                    "defaultResourceLoadingStrategy": "interaction",
+                                    "defaultResourceLoadingStrategy": "visible",
                                     "dependencyResolver": null,
                                     "fallbackView": "capell-widget-location-map::widget",
                                     "filamentWidget": "Capell\\WidgetLocationMap\\Filament\\LocationMapWidget",
@@ -2008,7 +2008,7 @@
                                     },
                                     "defaultInteractions": [],
                                     "defaultPresentationSettings": [],
-                                    "defaultResourceLoadingStrategy": "interaction",
+                                    "defaultResourceLoadingStrategy": "visible",
                                     "dependencyResolver": null,
                                     "fallbackView": "capell-widget-youtube::widget",
                                     "filamentWidget": "Capell\\WidgetYouTube\\Filament\\YouTubeWidget",

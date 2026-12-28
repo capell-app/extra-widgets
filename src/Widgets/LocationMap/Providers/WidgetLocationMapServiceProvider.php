@@ -32,7 +32,7 @@ final class WidgetLocationMapServiceProvider extends AbstractExtraWidgetServiceP
     #[Override]
     protected static function scriptLoadingStrategy(): PresentationLoadingStrategy
     {
-        return PresentationLoadingStrategy::Interaction;
+        return PresentationLoadingStrategy::Visible;
     }
 
     #[Override]
@@ -50,6 +50,6 @@ final class WidgetLocationMapServiceProvider extends AbstractExtraWidgetServiceP
     #[Override]
     protected function definition(): WidgetExtensionDefinitionData
     {
-        return new WidgetExtensionDefinitionData(key: 'capell-app.location-map', packageName: self::$packageName, stateVersion: 1, filamentWidget: LocationMapWidget::class, inputData: LocationMapInputData::class, renderData: LocationMapRenderData::class, fallbackView: 'capell-widget-location-map::widget', components: ['blade' => 'capell::widgets.capell-app.location-map'], resourceGroups: [self::resourceGroup()], defaultResourceLoadingStrategy: PresentationLoadingStrategy::Interaction, capabilities: new WidgetExtensionCapabilitiesData(requiresInstanceIdentity: true, presentationCapabilities: [WidgetPresentationCapability::Width, WidgetPresentationCapability::Alignment, WidgetPresentationCapability::LoadingStrategy]));
+        return new WidgetExtensionDefinitionData(key: 'capell-app.location-map', packageName: self::$packageName, stateVersion: 1, filamentWidget: LocationMapWidget::class, inputData: LocationMapInputData::class, renderData: LocationMapRenderData::class, fallbackView: 'capell-widget-location-map::widget', components: ['blade' => 'capell::widgets.capell-app.location-map'], resourceGroups: [self::resourceGroup()], defaultResourceLoadingStrategy: PresentationLoadingStrategy::Visible, capabilities: new WidgetExtensionCapabilitiesData(requiresInstanceIdentity: true, presentationCapabilities: [WidgetPresentationCapability::Width, WidgetPresentationCapability::Alignment, WidgetPresentationCapability::LoadingStrategy]));
     }
 }

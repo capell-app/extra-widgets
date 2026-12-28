@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
+import { needPhp84 } from '../../../../tests/JavaScript/helpers/php-84.mjs'
+
+// The widgets are rendered through PHP and answer as JSON.
+needPhp84()
 
 // Minimal DOM adapter over the actual PHP DOM tree of the shipped Blade.
 // Browser interaction and layout are covered separately by widget-lifecycle.

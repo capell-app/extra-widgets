@@ -28,7 +28,7 @@ final class AudioTrackRenderData extends Data
     public function transcriptParagraphs(): array
     {
         return array_values(array_filter(
-            array_map(trim(...), preg_split('/\R{2,}/', (string) $this->transcript) ?: []),
+            array_map(trim(...), preg_split('/(?>\r\n|\n|\r){2,}/', (string) $this->transcript) ?: []),
             static fn (string $paragraph): bool => $paragraph !== '',
         ));
     }

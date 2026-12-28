@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'invalid_url' => 'Geben Sie eine gültige YouTube-Watch-, Kurz- oder Einbettungs-URL ein.',
-    'label' => 'YouTube-Video',
+    'label' => 'YouTube-Film',
     'url' => 'YouTube-URL',
     'poster' => 'Lokales Vorschaubild',
     'title' => 'Videotitel',

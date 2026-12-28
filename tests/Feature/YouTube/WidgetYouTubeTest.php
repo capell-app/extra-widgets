@@ -3,12 +3,15 @@
 declare(strict_types=1);
 
 use Capell\Core\Contracts\Privacy\ConsentDecisionProvider;
+use Capell\Core\Data\Rendering\Assets\FrontendResourceData;
 use Capell\Core\Enums\ConsentCategory;
 use Capell\Core\Enums\ConsentDecision;
+use Capell\Core\Enums\PresentationLoadingStrategy;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Support\Privacy\ConsentSettings;
 use Capell\ExtraWidgets\Tests\Support\ExtraWidgetProviders;
 use Capell\Frontend\Actions\AssertPublicHtmlContainsNoAuthoringSurfaceAction;
+use Capell\Frontend\Support\Assets\FrontendResourceRegistry;
 use Capell\Frontend\Support\Security\PublicHtmlSafetyInspector;
 use Capell\LayoutBuilder\Data\WidgetExtensions\WidgetExtensionPayloadBatchData;
 use Capell\LayoutBuilder\Data\WidgetExtensions\WidgetExtensionPayloadInputData;
@@ -92,6 +95,16 @@ it('renders the transcript as escaped paragraphs and the caption settings as dat
     expect($plain)->not->toContain('capell-youtube__transcript')->not->toContain('data-captions')->not->toContain('width=');
 });
 
+it('keeps every letter of a transcript whole', function (): void {
+    $renderData = YouTubeRenderData::from([
+        'videoId' => 'dQw4w9WgXcQ', 'poster' => 'p.jpg', 'title' => 'T',
+        'transcript' => "Åsa Öberg\r\nsings\r\n\r\nВ горах\nхорошо\n\n🎉",
+    ]);
+
+    expect(view('capell-widget-youtube::widget', ['renderData' => $renderData])->render())
+        ->toContain("<p>Åsa Öberg\r\nsings</p>")->toContain("<p>В горах\nхорошо</p>")->toContain('<p>🎉</p>');
+});
+
 it('validates the transcript and caption language and resolves the poster size into render data', function (): void {
     expect(fn (): YouTubeInputData => YouTubeInputData::validateAndCreate(['videoId' => 'dQw4w9WgXcQ', 'poster' => 'p.jpg', 'title' => 'T', 'captionLanguage' => 'en&evil=1']))->toThrow(ValidationException::class);
 
@@ -132,3 +145,18 @@ it('refuses the youtube purpose on a Global Privacy Control request without a co
         ->and($provider->decide('youtube', $optedOut))->toBe(ConsentDecision::Denied)
         ->and($provider->decide('youtube', Request::create('/')))->toBe(resolve(ConsentSettings::class)->defaultDecision(ConsentCategory::Marketing));
 });
+
+it('has the script of a play or map button ready before a visitor presses it', function (string $group, string $widget): void {
+    $scripts = array_filter(
+        resolve(FrontendResourceRegistry::class)->get($group)->resources ?? [],
+        static fn (FrontendResourceData $resource): bool => str_contains($resource->handle, 'script'),
+    );
+
+    // The first press would only fetch a script that waits for one.
+    expect($scripts)->toHaveCount(1)
+        ->and(array_first($scripts)?->loadingStrategy)->toBe(PresentationLoadingStrategy::Visible)
+        ->and(resolve(WidgetExtensionRegistry::class)->definition($widget)?->defaultResourceLoadingStrategy)->toBe(PresentationLoadingStrategy::Visible);
+})->with([
+    'film' => ['capell-app.widget-youtube', 'capell-app.youtube'],
+    'map' => ['capell-app.widget-location-map', 'capell-app.location-map'],
+]);

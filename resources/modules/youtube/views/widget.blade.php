@@ -34,7 +34,7 @@
             <summary>
                 {{ __('capell-extra-widgets::youtube.transcript_heading') }}
             </summary>
-            @foreach (preg_split('/\R{2,}/', trim($renderData->transcript)) ?: [] as $paragraph)
+            @foreach (preg_split('/(?>\r\n|\n|\r){2,}/', trim($renderData->transcript)) ?: [] as $paragraph)
                 <p>{{ $paragraph }}</p>
             @endforeach
         </details>
@@ -49,7 +49,7 @@
         ><iframe
             title="{{ $renderData->title }}"
             sandbox="allow-scripts allow-same-origin allow-presentation"
-            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
             loading="lazy"

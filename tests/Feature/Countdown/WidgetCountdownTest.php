@@ -119,6 +119,18 @@ it('announces translated plural boundaries and expiry from rendered public label
     // Spanish has no package translations, so it shows the English fallback; German now ships its own.
 })->with(['fr', 'es']);
 
+it('counts down in the words of the language when the locale names a country', function (): void {
+    // Catches: a site in de_DE announcing "2 days", because only de_DE and English were asked and the words are kept under de.
+    app()->setLocale('de_DE');
+
+    $labels = (new CountdownRenderData('Start', 'Europe/Berlin', '2026-12-01T12:00:00Z', 'Gestartet'))->unitLabels();
+
+    expect($labels['day'][0])->toBe(['locale' => 'de', 'forms' => ['one' => ':count Tag', 'other' => ':count Tage']])
+        ->and($labels['hour'][0])->toBe(['locale' => 'de', 'forms' => ['one' => ':count Stunde', 'other' => ':count Stunden']])
+        ->and($labels['minute'][0])->toBe(['locale' => 'de', 'forms' => ['one' => ':count Minute', 'other' => ':count Minuten']])
+        ->and(array_column($labels['day'], 'locale'))->toBe(['de', 'en']);
+});
+
 it('uses each resolved language for missing or partial French unit translations', function (string $scenario): void {
     $lines = match ($scenario) {
         'missing' => [],

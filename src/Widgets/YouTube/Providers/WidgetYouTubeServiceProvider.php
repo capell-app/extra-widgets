@@ -52,7 +52,7 @@ final class WidgetYouTubeServiceProvider extends AbstractPackageServiceProvider
             fallbackView: 'capell-widget-youtube::widget',
             components: ['blade' => 'capell::widgets.capell-app.youtube'],
             resourceGroups: ['capell-app.widget-youtube'],
-            defaultResourceLoadingStrategy: PresentationLoadingStrategy::Interaction,
+            defaultResourceLoadingStrategy: PresentationLoadingStrategy::Visible,
             capabilities: new WidgetExtensionCapabilitiesData(requiresInstanceIdentity: true, presentationCapabilities: [WidgetPresentationCapability::Width, WidgetPresentationCapability::Alignment, WidgetPresentationCapability::LoadingStrategy]),
         ));
 
@@ -71,7 +71,7 @@ final class WidgetYouTubeServiceProvider extends AbstractPackageServiceProvider
                     handle: 'capell-app/widget-youtube:widget-script',
                     package: self::$packageName,
                     source: new PublicResourceSourceData('/vendor/capell-widget-youtube/widget.js'),
-                    loadingStrategy: PresentationLoadingStrategy::Interaction,
+                    loadingStrategy: PresentationLoadingStrategy::Visible,
                 ),
             ],
         ));

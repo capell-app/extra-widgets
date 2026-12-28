@@ -6,7 +6,7 @@ return [
     'cta_label_required' => 'Fügen Sie eine Beschriftung für diesen Handlungsaufruf hinzu oder entfernen Sie dessen URL.',
     'cta_url_required' => 'Fügen Sie eine URL für diesen Handlungsaufruf hinzu oder entfernen Sie dessen Beschriftung.',
     'cta_url_invalid' => 'Geben Sie einen relativen Pfad, der mit / beginnt, oder eine HTTP- oder HTTPS-URL ein.',
-    'label' => 'Slideshow',
+    'label' => 'Bilderfolge',
     'accessible_label' => 'Barrierefreie Beschriftung',
     'slides' => 'Folien',
     'image' => 'Bild',

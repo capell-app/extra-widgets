@@ -17,7 +17,7 @@ final class CountdownRenderData extends Data
     public function unitLabels(): array
     {
         $labels = [];
-        $locales = array_unique([app()->getLocale(), Lang::getFallback()]);
+        $locales = $this->locales();
 
         foreach (['day', 'hour', 'minute'] as $unit) {
             $labels[$unit] = [];
@@ -42,5 +42,22 @@ final class CountdownRenderData extends Data
         }
 
         return $labels;
+    }
+
+    /**
+     * The words are asked for one locale at a time, so the language of a regional locale is named here: de_DE, de, en.
+     *
+     * @return list<string>
+     */
+    private function locales(): array
+    {
+        $locale = app()->getLocale();
+        $locales = [$locale];
+
+        while (preg_match('/\A(.+)[_-][^_-]+\z/', $locale, $match) === 1) {
+            $locales[] = $locale = $match[1];
+        }
+
+        return array_values(array_unique([...$locales, Lang::getFallback()]));
     }
 }
