@@ -19,5 +19,11 @@ return [
     'counted' => 'Ihre Stimme wurde gezählt.',
     'prepare_error' => 'Ihre Stimme konnte nicht vorbereitet werden. Bitte versuchen Sie erneut abzustimmen.',
     'choose' => 'Wählen Sie eine Option',
-    'live_site' => 'Auf der Live-Website abstimmen',
+    'live_site' => 'Auf der veröffentlichten Website abstimmen',
+    'question' => 'Frage',
+    'options' => 'Antworten',
+    'option_label' => 'Antwort',
+    'opens_at' => 'Beginnt',
+    'closes_at' => 'Endet',
+    'results_visibility' => 'Wann Besucher die Ergebnisse sehen',
 ];

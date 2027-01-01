@@ -17,14 +17,18 @@
                 aria-label="{{ __('capell-extra-widgets::slideshow.slide_position', ['position' => $loop->iteration, 'total' => $loop->count]) }}"
                 @if (! $loop->first) hidden @endif
             >
-                <img
-                    src="{{ asset('storage/' . ltrim($slide->image, '/')) }}"
-                    alt="{{ $slide->alt }}"
-                    @if ($slide->srcset) srcset="{{ $slide->srcset }}" sizes="100vw" @endif
-                    @if ($slide->width && $slide->height) width="{{ $slide->width }}" height="{{ $slide->height }}" @endif
-                    decoding="async"
-                    @if ($loop->first) loading="eager" fetchpriority="high" @else loading="lazy" @endif
-                />
+                <x-capell-block-library::picture-link
+                    :url="$slide->ctaLabel ? $slide->ctaUrl : null"
+                >
+                    <img
+                        src="{{ asset('storage/' . ltrim($slide->image, '/')) }}"
+                        alt="{{ $slide->alt }}"
+                        @if ($slide->srcset) srcset="{{ $slide->srcset }}" sizes="100vw" @endif
+                        @if ($slide->width && $slide->height) width="{{ $slide->width }}" height="{{ $slide->height }}" @endif
+                        decoding="async"
+                        @if ($loop->first) loading="eager" fetchpriority="high" @else loading="lazy" @endif
+                    />
+                </x-capell-block-library::picture-link>
                 @if ($slide->caption || ($slide->ctaLabel && $slide->ctaUrl))
                     <div class="capell-slideshow__caption">
                         @if ($slide->caption)

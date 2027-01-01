@@ -253,3 +253,46 @@ it('shows and saves the same local time when the application timezone is not UTC
     expect($shown)->toBe('2030-06-21 10:00')
         ->and($save($shown))->toBe('2030-06-21T09:00:00+00:00');
 });
+
+it('says at the link that it cannot be used, before the countdown goes missing from the page', function (string $link): void {
+    // Catches: a link typed without https:// is saved, and the public page then leaves the whole countdown out.
+    $harness = new SchemaStateHarness;
+    $schema = Schema::make($harness)
+        ->components([Builder::make('content')->blocks([CountdownWidget::make()])])
+        ->statePath('data');
+    $schema->fill(['content' => [['type' => CountdownWidget::getWidgetName(), 'data' => [
+        'title' => 'Open studio weekend',
+        'timezone' => 'Europe/London',
+        'targetUtc' => '2030-06-21T09:00:00+00:00',
+        'expiredLabel' => 'The studio is open',
+        'ctaLabel' => 'Book a place',
+        'ctaUrl' => $link,
+    ]]]]);
+
+    try {
+        $schema->getState();
+        $this->fail('Expected the form to refuse the link.');
+    } catch (ValidationException $exception) {
+        expect(collect(array_keys($exception->errors()))->contains(static fn (string $path): bool => str_ends_with($path, '.ctaUrl')))->toBeTrue();
+    }
+})->with(['www.example.com', 'javascript:alert(1)', '//example.com']);
+
+it('saves a countdown with a link the public page can show', function (?string $link): void {
+    $harness = new SchemaStateHarness;
+    $schema = Schema::make($harness)
+        ->components([Builder::make('content')->blocks([CountdownWidget::make()])])
+        ->statePath('data');
+    $schema->fill(['content' => [['type' => CountdownWidget::getWidgetName(), 'data' => [
+        'title' => 'Open studio weekend',
+        'timezone' => 'Europe/London',
+        'targetUtc' => '2030-06-21T09:00:00+00:00',
+        'expiredLabel' => 'The studio is open',
+        'ctaLabel' => 'Book a place',
+        'ctaUrl' => $link,
+    ]]]]);
+
+    /** @var array<string, array{data: array<string, mixed>}> $saved */
+    $saved = $schema->getState()['content'];
+
+    expect(CountdownInputData::validateAndCreate(array_values($saved)[0]['data'])->ctaUrl)->toBe($link);
+})->with([null, '/book', 'https://example.com/book']);

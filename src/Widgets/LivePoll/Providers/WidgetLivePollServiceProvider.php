@@ -42,6 +42,7 @@ final class WidgetLivePollServiceProvider extends AbstractExtraWidgetServiceProv
             '2026_07_09_000002_create_capell_poll_options_table',
             '2026_07_09_000003_create_capell_poll_votes_table',
             '2026_10_04_000001_remove_implicit_timestamp_updates_from_widget_live_poll',
+            '2026_12_30_000010_index_the_columns_extra_widgets_looks_up',
         ])->hasCommand(PrunePollVotersCommand::class);
     }
 

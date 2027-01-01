@@ -108,7 +108,9 @@ for (const auto of [false, true])
                 await next.focus()
                 await page.keyboard.press('Enter')
                 assert.equal(
-                    await page.locator('a[href="/visit"]').isVisible(),
+                    await page
+                        .locator('a[href="/visit"]:not([aria-hidden])')
+                        .isVisible(),
                     true,
                 )
                 await page.locator('[data-slideshow-previous]').click()
@@ -226,7 +228,12 @@ test('without scripting every slide and its CTA remain visible', async () => {
             .locator('.capell-slideshow__slide')
             .all())
             assert.equal(await slide.isVisible(), true)
-        assert.equal(await page.locator('a[href="/visit"]').isVisible(), true)
+        assert.equal(
+            await page
+                .locator('a[href="/visit"]:not([aria-hidden])')
+                .isVisible(),
+            true,
+        )
     } finally {
         await page.close()
     }

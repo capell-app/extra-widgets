@@ -10,7 +10,7 @@ Every widget has its own fields and limits and needs Layout Builder, where edito
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/extra-widgets).
 - **Licence:** Published under MIT in `composer.json`.
-- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.42`, `capell-app/core ^1.0.92`, `capell-app/frontend ^1.0.79`, `capell-app/layout-builder ^1.0.44`, `laravel/framework ^12.0 || ^13.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.0`.
+- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.42`, `capell-app/core ^1.0.92`, `capell-app/frontend ^1.0.79`, `capell-app/layout-builder ^1.0.68`, `laravel/framework ^12.0 || ^13.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.0`.
 - **Install:** `composer require capell-app/extra-widgets:@beta`.
 
 ## Quick Start
@@ -30,7 +30,7 @@ One package registers all ten widgets, and each widget keeps its own provider, P
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.42`, `capell-app/core ^1.0.92`, `capell-app/frontend ^1.0.79`, `capell-app/layout-builder ^1.0.44`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.42`, `capell-app/core ^1.0.92`, `capell-app/frontend ^1.0.79`, `capell-app/layout-builder ^1.0.68`.
 - Run migrations before opening package resources or public routes.
 - Review middleware, throttling, signatures, and public-output safety in `routes/web.php` before exposing routes.
 - Keep the host Laravel scheduler running so package-registered schedules can execute: `capell:polls:prune-voters (daily; manifest declared)`.
@@ -39,9 +39,10 @@ One package registers all ten widgets, and each widget keeps its own provider, P
 
 ## Screens And Workflow
 
-![Part of a public page with the foot of a patterned bar chart, a Chart data line and a corridor photo with two numbered dots](docs/assets/marketplace/listing-extra-widgets-installed.png)
+![Close-up of the live poll widget](docs/screenshots/extra-widgets-close-up.webp)
 
 - Extra widgets extension card (marketplace).
+- Close-up of the live poll widget (frontend).
 
 ## Install Impact
 

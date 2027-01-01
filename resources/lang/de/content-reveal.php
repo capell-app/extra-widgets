@@ -19,4 +19,9 @@ return [
     'asset_error' => 'Einige Erweiterungen konnten nicht geladen werden',
     'retry' => 'Erneut versuchen',
     'fallback' => 'Eigenständigen Inhalt öffnen',
+    'heading' => 'Überschrift',
+    'cards' => 'Karten',
+    'card_title' => 'Titel der Karte',
+    'teaser' => 'Kurztext',
+    'button_label' => 'Text der Schaltfläche',
 ];

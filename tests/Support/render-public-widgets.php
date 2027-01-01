@@ -56,9 +56,14 @@ $container->instance('translator', $translator);
 Facade::setFacadeApplication($container);
 $engines = new EngineResolver;
 $engines->register('php', static fn (): PhpEngine => new PhpEngine($files));
-$engines->register('blade', static fn (): CompilerEngine => new CompilerEngine(new BladeCompiler($files, $cache)));
+$blade = new BladeCompiler($files, $cache);
+// The picture of a slide uses the shared link of Layout Builder, which this package requires.
+$blade->component('capell-block-library::picture-link', 'capell-block-library::picture-link');
+$container->instance('blade.compiler', $blade);
+$engines->register('blade', static fn (): CompilerEngine => new CompilerEngine($blade));
 $finder = new FileViewFinder($files, [$root . '/views']);
 $finder->addNamespace('capell-' . $slug, $root . '/views');
+$finder->addNamespace('capell-block-library', dirname(__DIR__, 3) . '/layout-builder/resources/modules/block-library/views');
 $views = new Factory($engines, $finder, new Dispatcher($container));
 $views->setContainer($container);
 $views->share('__env', $views);

@@ -29,7 +29,7 @@ final class ContentRevealWidget implements FilamentWidget
     #[Override]
     public static function make(): Block
     {
-        return Block::make(self::getWidgetName())->label(__('capell-extra-widgets::content-reveal.label'))->schema([TextInput::make('heading')->required()->maxLength(120), Repeater::make('cards')->minItems(1)->maxItems(12)->reorderable()->schema([TextInput::make('title')->required()->maxLength(100), Textarea::make('teaser')->required()->maxLength(400), TextInput::make('buttonLabel')->required()->maxLength(80), self::targetSelect()->required(), Select::make('behavior')->label(__('capell-extra-widgets::content-reveal.behavior'))->options(RevealBehavior::class)->default(RevealBehavior::Modal->value)->required()])]);
+        return Block::make(self::getWidgetName())->label(__('capell-extra-widgets::content-reveal.label'))->schema([TextInput::make('heading')->label(__('capell-extra-widgets::content-reveal.heading'))->required()->maxLength(120), Repeater::make('cards')->label(__('capell-extra-widgets::content-reveal.cards'))->minItems(1)->maxItems(12)->reorderable()->schema([TextInput::make('title')->label(__('capell-extra-widgets::content-reveal.card_title'))->required()->maxLength(100), Textarea::make('teaser')->label(__('capell-extra-widgets::content-reveal.teaser'))->required()->maxLength(400), TextInput::make('buttonLabel')->label(__('capell-extra-widgets::content-reveal.button_label'))->required()->maxLength(80), self::targetSelect()->required(), Select::make('behavior')->label(__('capell-extra-widgets::content-reveal.behavior'))->options(RevealBehavior::class)->default(RevealBehavior::Modal->value)->required()])]);
     }
 
     private static function targetSelect(): Select

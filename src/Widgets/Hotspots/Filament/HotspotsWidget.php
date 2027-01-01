@@ -31,11 +31,11 @@ final class HotspotsWidget implements FilamentWidget
     public static function make(): Block
     {
         return Block::make(self::getWidgetName())->label(__('capell-extra-widgets::hotspots.label'))->schema([
-            WidgetFileUpload::make('image')->image()->live()->required(),
-            TextInput::make('alt')->required()->maxLength(180),
-            Repeater::make('hotspots')->reorderable()->minItems(1)->maxItems(30)->schema([
-                TextInput::make('label')->required()->maxLength(80),
-                Textarea::make('detail')->required()->maxLength(1000),
+            WidgetFileUpload::make('image')->label(__('capell-extra-widgets::hotspots.image'))->image()->live()->required(),
+            TextInput::make('alt')->label(__('capell-extra-widgets::hotspots.alt'))->required()->maxLength(180),
+            Repeater::make('hotspots')->label(__('capell-extra-widgets::hotspots.hotspots'))->reorderable()->minItems(1)->maxItems(30)->schema([
+                TextInput::make('label')->label(__('capell-extra-widgets::hotspots.hotspot_label'))->required()->maxLength(80),
+                Textarea::make('detail')->label(__('capell-extra-widgets::hotspots.detail'))->required()->maxLength(1000),
                 HotspotPositionPicker::make('position')->label(__('capell-extra-widgets::hotspots.position')),
                 TextInput::make('x')->label(__('capell-extra-widgets::hotspots.x'))->live()->default(50)->numeric()->minValue(0)->maxValue(100)->required(),
                 TextInput::make('y')->label(__('capell-extra-widgets::hotspots.y'))->live()->default(50)->numeric()->minValue(0)->maxValue(100)->required(),

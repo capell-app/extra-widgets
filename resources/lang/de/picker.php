@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'category' => 'Extra widgets',
+    'category' => 'Extra-Widgets',
     'audio-playlist' => [
         'description' => 'Spielt eine Liste von Audiotiteln mit Transkripten und Kapiteln ab.',
         'search_terms' => ['podcast', 'musik', 'titel', 'ton'],

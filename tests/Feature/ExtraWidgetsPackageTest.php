@@ -59,6 +59,7 @@ it('registers all ten widgets from the one package, with a picker label and prev
     }
 });
 
+// Outcome: a site that already holds polls and votes keeps every one of them after the update.
 it('keeps the polls and votes of an install that ran the Live Poll migrations', function (): void {
     $path = dirname(__DIR__, 2) . '/database/migrations';
     $ran = [
@@ -66,6 +67,7 @@ it('keeps the polls and votes of an install that ran the Live Poll migrations', 
         '2026_07_09_000002_create_capell_poll_options_table',
         '2026_07_09_000003_create_capell_poll_votes_table',
         '2026_10_04_000001_remove_implicit_timestamp_updates_from_widget_live_poll',
+        '2026_12_30_000010_index_the_columns_extra_widgets_looks_up',
     ];
     $files = array_map(static fn (string $migration): string => $path . '/' . $migration . '.php', $ran);
 
@@ -90,7 +92,7 @@ it('keeps the polls and votes of an install that ran the Live Poll migrations', 
         ->and(Poll::query()->whereKey($poll->getKey())->value('question'))->toBe('Which day suits you?')
         ->and(PollOption::query()->whereKey($option->getKey())->value('votes_count'))->toBe(1)
         ->and(PollVote::query()->where('poll_id', $poll->getKey())->count())->toBe(1)
-        ->and(DB::table('migrations')->whereIn('migration', $ran)->where('batch', 1)->count())->toBe(4);
+        ->and(DB::table('migrations')->whereIn('migration', $ran)->where('batch', 1)->count())->toBe(count($ran));
 });
 
 it('declares a cache-safe public footprint so pages with these widgets enter the HTML cache', function (): void {

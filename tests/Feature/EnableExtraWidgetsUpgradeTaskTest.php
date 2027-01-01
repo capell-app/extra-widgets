@@ -11,6 +11,9 @@ use Capell\Core\Models\CapellExtension;
 use Capell\ExtraWidgets\Providers\ExtraWidgetsServiceProvider;
 use Capell\ExtraWidgets\Upgrade\EnableExtraWidgetsUpgradeTask;
 use Capell\LayoutBuilder\Support\WidgetExtensions\WidgetExtensionRegistry;
+use Capell\Tests\Support\Concerns\WritesIntoItsOwnSkeleton;
+
+uses(WritesIntoItsOwnSkeleton::class);
 
 beforeEach(function (): void {
     $this->app->register(ExtraWidgetsServiceProvider::class);
@@ -45,12 +48,15 @@ it('turns Extra widgets on for a site that had one of the old widget packages, t
 
 it('leaves the widgets working after the real install', function (): void {
     recordExtraWidgetsExtension('capell-app/widget-youtube', ExtensionStatusEnum::Enabled);
+    $shared = $this->sharedSkeletonFiles();
 
     expect(runExtraWidgetsTask())->toBeTrue()
         ->and(CapellExtension::query()->where('composer_name', 'capell-app/extra-widgets')->value('status'))->toBe(ExtensionStatusEnum::Enabled)
         ->and(CapellCore::isPackageEnabled('capell-app/extra-widgets'))->toBeTrue()
         ->and(resolve(WidgetExtensionRegistry::class)->definition('capell-app.youtube'))->not->toBeNull()
-        ->and(CapellExtension::query()->where('composer_name', 'capell-app/widget-youtube')->exists())->toBeFalse();
+        ->and(CapellExtension::query()->where('composer_name', 'capell-app/widget-youtube')->exists())->toBeFalse()
+        // A real install copies migrations into the application, and the shared one is read by every later test.
+        ->and($this->sharedSkeletonFiles())->toBe($shared);
 });
 
 it('tries again after an earlier attempt failed', function (): void {

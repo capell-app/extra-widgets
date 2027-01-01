@@ -56,9 +56,10 @@ it('validates incomplete stored buttons without deleting them and allows repair'
     try {
         $widget->update($form->getState());
         $this->fail('Expected an error on the incomplete CTA field.');
-    } catch (ValidationException $exception) {
-        expect(collect(array_keys($exception->errors()))->contains(static fn (string $path): bool => str_ends_with($path, '.' . $field)))->toBeTrue();
+    } catch (ValidationException $validationException) {
+        expect(collect(array_keys($validationException->errors()))->contains(static fn (string $path): bool => str_ends_with($path, '.' . $field)))->toBeTrue();
     }
+
     expect($widget->refresh()->meta)->toBe($state);
     $state['content'][0]['data']['slides'][0]['ctaLabel'] = 'Explore';
     $state['content'][0]['data']['slides'][0]['ctaUrl'] = '/work';
@@ -76,6 +77,7 @@ it('saves reopens and renders complete or empty buttons', function (string $labe
     ]]]];
     $widget = Widget::factory()->create(['meta' => $state]);
     $widget->update(slideshowBuilderForm($widget)->getState());
+
     $form = slideshowBuilderForm($widget->refresh());
     $image = collect($form->getFlatFields())->first(static fn (Field $field): bool => $field instanceof FileUpload);
     $this->assertInstanceOf(FileUpload::class, $image);
@@ -86,10 +88,17 @@ it('saves reopens and renders complete or empty buttons', function (string $labe
     $payload = data_get($widget->refresh()->meta, 'content.0.data');
     $this->assertIsArray($payload);
     $document = HTMLDocument::createFromString(view('capell-widget-slideshow::widget', ['renderData' => SlideshowRenderData::from($payload)])->render(), LIBXML_NOERROR);
-    expect($document->querySelectorAll('article a'))->toHaveCount($url === '' ? 0 : 1);
-    if ($url !== '') {
-        expect($document->querySelector('article a')?->getAttribute('href'))->toBe($url)
-            ->and($document->querySelector('article a')?->textContent)->toBe($label);
+    // The picture opens the same page, but only the named link is announced or reached with the keyboard.
+    $named = $document->querySelectorAll('article a:not([aria-hidden="true"])');
+    $picture = $document->querySelector('article a[aria-hidden="true"]');
+    expect($named)->toHaveCount($url === '' ? 0 : 1);
+    if ($url === '') {
+        expect($picture)->toBeNull();
+    } else {
+        expect($named->item(0)?->getAttribute('href'))->toBe($url)
+            ->and($named->item(0)?->textContent)->toBe($label)
+            ->and($picture?->getAttribute('href'))->toBe($url)
+            ->and($picture?->getAttribute('tabindex'))->toBe('-1');
     }
 })->with([['', ''], ['Explore', '/work'], ['Explore', 'https://example.com/work']]);
 
@@ -108,8 +117,8 @@ it('rejects an image path not owned by the reopened widget', function (): void {
     try {
         $widget->update($form->getState());
         $this->fail('Expected upload validation to reject an unrelated image.');
-    } catch (ValidationException $exception) {
-        expect($exception->errors())->toHaveKey((string) $image->getStatePath());
+    } catch (ValidationException $validationException) {
+        expect($validationException->errors())->toHaveKey((string) $image->getStatePath());
     }
 
     expect($widget->refresh()->meta)->toBe($saved);

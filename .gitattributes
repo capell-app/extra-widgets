@@ -1,2 +1,3 @@
-/docs/screenshots export-ignore
+/docs/screenshots/* export-ignore
+/docs/screenshots/extra-widgets-close-up.webp -export-ignore
 /tests export-ignore

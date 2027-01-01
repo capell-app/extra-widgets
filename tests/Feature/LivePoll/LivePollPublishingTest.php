@@ -12,6 +12,7 @@ use Capell\Core\Models\Page;
 use Capell\Core\Models\Site;
 use Capell\Core\Models\Translation;
 use Capell\ExtraWidgets\Tests\Support\ExtraWidgetProviders;
+use Capell\Frontend\Data\FrontendRenderContextData;
 use Capell\LayoutBuilder\Data\WidgetExtensions\WidgetExtensionPayloadBatchData;
 use Capell\LayoutBuilder\Data\WidgetExtensions\WidgetExtensionPayloadInputData;
 use Capell\LayoutBuilder\Data\WidgetExtensions\WidgetExtensionRenderContextData;
@@ -22,6 +23,7 @@ use Capell\PublishingStudio\WorkspaceContext;
 use Capell\Tests\Support\Concerns\CreatesAdminUser;
 use Capell\WidgetLivePoll\Actions\CastPollVoteAction;
 use Capell\WidgetLivePoll\Actions\ResolveLivePollPayloadsAction;
+use Capell\WidgetLivePoll\Actions\SyncPagePollsAction;
 use Capell\WidgetLivePoll\Data\LivePollInputData;
 use Capell\WidgetLivePoll\Data\LivePollRenderData;
 use Capell\WidgetLivePoll\Filament\LivePollWidget;
@@ -124,6 +126,21 @@ function livePollForVisitors(): LivePollRenderData
     return resolve(ResolveLivePollPayloadsAction::class)->handle($batch)[LIVE_POLL_INSTANCE];
 }
 
+/** The poll as a visitor of this page gets it, in the language of these words. */
+function livePollOnPage(Page $page, Translation $translation): LivePollRenderData
+{
+    $page = $page->fresh() ?? $page;
+    $page->setRelation('translation', $translation);
+
+    $batch = new WidgetExtensionPayloadBatchData(
+        items: [new WidgetExtensionPayloadInputData(LIVE_POLL_INSTANCE, LivePollInputData::validateAndCreate(livePollState('Unsynced')))],
+        context: new WidgetExtensionRenderContextData(null),
+        frontendContext: new FrontendRenderContextData(page: $page, site: $page->site, language: $translation->language, layout: null, theme: null),
+    );
+
+    return resolve(ResolveLivePollPayloadsAction::class)->handle($batch)[LIVE_POLL_INSTANCE];
+}
+
 it('opens the poll when a live page is saved in the editor', function (): void {
     $this->actingAsAdmin();
     $page = livePollPage();
@@ -188,4 +205,40 @@ it('opens a poll that is first added in a staged edit when the edit is published
     $poll = livePollForVisitors();
     expect($poll->question)->toBe('Is the shop open?');
     expect($poll->available)->toBeTrue();
+});
+
+it('keeps the poll of a page when somebody copies the page and changes the question of the copy', function (): void {
+    $page = livePollPage();
+    saveLivePollPage($page, livePollContent('Is the shop open?'));
+
+    // A copy has the same words, and with them the same widget identities.
+    $words = livePollTranslation($page);
+    $copy = Page::factory()
+        ->site($page->site)
+        ->state(['content_structure_override' => ContentStructure::Blocks->value])
+        ->withTranslations($words->language, ['content' => $words->content], contentStructure: ContentStructure::Blocks)
+        ->create();
+    $words = livePollTranslation($copy);
+    $words->content = livePollContent('Is the bakery open?');
+    $words->saveQuietly();
+    saveLivePollPage($copy, livePollContent('Is the bakery open?'));
+
+    $poll = livePollOnPage($page, livePollTranslation($page));
+    expect($poll->question)->toBe('Is the shop open?');
+    expect($poll->available)->toBeTrue();
+    expect(livePollOnPage($copy, livePollTranslation($copy))->question)->toBe('Is the bakery open?');
+});
+
+it('asks the question in the language of the page when a translation was made from a copy', function (): void {
+    $page = livePollPage();
+    $english = livePollTranslation($page);
+    $german = $english->replicate();
+    $german->language()->associate(Language::factory()->create());
+    $german->content = livePollContent('Ist der Laden offen?');
+    $german->saveQuietly();
+
+    SyncPagePollsAction::run($page);
+
+    expect(livePollOnPage($page, $english)->question)->toBe('Is the shop open?');
+    expect(livePollOnPage($page, $german)->question)->toBe('Ist der Laden offen?');
 });

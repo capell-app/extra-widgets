@@ -25,13 +25,13 @@ final class DataChartWidget implements FilamentWidget
     public static function make(): Block
     {
         return Block::make(self::getWidgetName())->label(__('capell-extra-widgets::data-chart.label'))->schema([
-            TextInput::make('title')->required()->maxLength(120),
-            Select::make('type')->options(ChartType::class)->default(ChartType::Bar->value)->live()->helperText(__('capell-extra-widgets::data-chart.donut_help'))->required(),
-            Repeater::make('series')->minItems(1)->maxItems(8)->schema([
-                TextInput::make('label')->required()->maxLength(80),
-                Repeater::make('points')->minItems(1)->maxItems(50)->schema([
-                    TextInput::make('label')->required()->maxLength(80),
-                    TextInput::make('value')->numeric()->minValue(fn (Get $get): int => in_array(
+            TextInput::make('title')->label(__('capell-extra-widgets::data-chart.title'))->required()->maxLength(120),
+            Select::make('type')->label(__('capell-extra-widgets::data-chart.type'))->options(ChartType::class)->default(ChartType::Bar->value)->live()->helperText(__('capell-extra-widgets::data-chart.donut_help'))->required(),
+            Repeater::make('series')->label(__('capell-extra-widgets::data-chart.series_list'))->minItems(1)->maxItems(8)->schema([
+                TextInput::make('label')->label(__('capell-extra-widgets::data-chart.series_label'))->required()->maxLength(80),
+                Repeater::make('points')->label(__('capell-extra-widgets::data-chart.points'))->minItems(1)->maxItems(50)->schema([
+                    TextInput::make('label')->label(__('capell-extra-widgets::data-chart.point_label'))->required()->maxLength(80),
+                    TextInput::make('value')->label(__('capell-extra-widgets::data-chart.value'))->numeric()->minValue(fn (Get $get): int => in_array(
                         $get('../../../../type'),
                         [
                             ChartType::Donut,

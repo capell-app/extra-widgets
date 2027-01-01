@@ -44,6 +44,7 @@ Extra widgets is an **Available** Capell package in the **Capell Essentials** pr
 - `packages/extra-widgets/database/migrations/2026_07_09_000002_create_capell_poll_options_table.php`
 - `packages/extra-widgets/database/migrations/2026_07_09_000003_create_capell_poll_votes_table.php`
 - `packages/extra-widgets/database/migrations/2026_10_04_000001_remove_implicit_timestamp_updates_from_widget_live_poll.php`
+- `packages/extra-widgets/database/migrations/2026_12_30_000010_index_the_columns_extra_widgets_looks_up.php`
 
 ### Route files
 
@@ -110,7 +111,7 @@ Extra widgets is an **Available** Capell package in the **Capell Essentials** pr
 
 - Required tables: `capell_polls`, `capell_poll_options`, `capell_poll_votes`.
 - Core record references in migrations: `sites via site_id`, `languages via language_id`.
-- Migration files: `2026_07_09_000001_create_capell_polls_table.php`, `2026_07_09_000002_create_capell_poll_options_table.php`, `2026_07_09_000003_create_capell_poll_votes_table.php`, `2026_10_04_000001_remove_implicit_timestamp_updates_from_widget_live_poll.php`.
+- Migration files: `2026_07_09_000001_create_capell_polls_table.php`, `2026_07_09_000002_create_capell_poll_options_table.php`, `2026_07_09_000003_create_capell_poll_votes_table.php`, `2026_10_04_000001_remove_implicit_timestamp_updates_from_widget_live_poll.php`, `2026_12_30_000010_index_the_columns_extra_widgets_looks_up.php`.
 - Migration impact: run host migrations through the package install flow before opening package surfaces.
 - Deletion/retention behaviour: migrations declare cascade-on-delete relationships; retention is scheduled through `capell:polls:prune-voters` (daily; declared in the manifest).
 
